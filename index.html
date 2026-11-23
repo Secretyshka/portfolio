@@ -287,6 +287,7 @@
             color: #ffffff;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+            cursor: pointer;
         }
         .glass-btn:hover {
             background: rgba(255, 255, 255, 0.12);
@@ -341,25 +342,7 @@
         .hero-title-responsive { font-size: clamp(2.4rem, 9.2vw, 108px); }
         .footer-title-responsive { font-size: clamp(2.5rem, 10vw, 120px); max-width: 100%; overflow-wrap: break-word; line-height: 1.05; }
 
-        /* --- EMAIL PILL & FOOTER --- */
-        .email-pill { 
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 4px 16px rgba(0,0,0,0.3);
-            padding: 14px 28px; border-radius: 100px; display: inline-flex; align-items: center; 
-            gap: 12px; cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            margin-bottom: 0.5rem; position: relative;
-        }
-        .email-pill:hover { 
-            background: rgba(255, 255, 255, 0.08); transform: scale(1.04); 
-            border-color: rgba(255,255,255,0.28); 
-        }
-        
-        .copy-hint { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); margin-bottom: 2rem; font-weight: 700; }
-        .social-link { transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); color: rgba(255,255,255,0.45); }
-        .social-link:hover { color: #ffffff; transform: translateY(-4px) scale(1.1); }
+        .copy-hint { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); margin-top: 0.75rem; font-weight: 700; }
         
         #backToTop { 
             position: fixed; bottom: calc(28px + var(--safe-bottom)); right: 28px; 
@@ -455,11 +438,6 @@
         <!-- Hero -->
         <header class="min-h-screen flex flex-col items-center justify-center relative px-6 text-center pt-20">
             <div class="z-10 w-full max-w-5xl">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-300 mb-8 hero-actions">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span data-i18n="hero-badge">Available for freelance projects</span>
-                </div>
-
                 <h1 class="hero-title-responsive font-black mb-6 tracking-tighter uppercase leading-[0.9] italic">
                     <span class="block blur-target" data-i18n="hero-title-1">Video editing</span>
                     <span class="text-outline block blur-target" data-i18n="hero-title-2">For your brand</span>
@@ -555,7 +533,7 @@
                     </div>
                     <div class="bento-card" data-aos="fade-up" data-aos-delay="200">
                         <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-5 text-white">
-                            <i class="fa-solid fa-waveform-lines fa-sliders"></i>
+                            <i class="fa-solid fa-sliders"></i>
                         </div>
                         <h3 class="text-lg font-extrabold mb-2" data-i18n="skill-3-t">Sound & Pacing</h3>
                         <p class="text-sm text-gray-400 leading-relaxed" data-i18n="skill-3-d">Layered SFX, dynamic rhythm, and high-retention storytelling in Premiere Pro.</p>
@@ -605,23 +583,27 @@
         <footer id="contact" class="py-24 px-4 sm:px-6 text-center border-t border-white/5 relative z-10">
             <h2 class="font-black uppercase mb-10 italic text-outline blur-target footer-title-responsive" data-i18n="footer-title">Let's work</h2>
             
-            <div class="flex flex-col items-center">
-                <a href="https://t.me/secretyshka" target="_blank" class="glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black mb-6">
-                    <i class="fa-brands fa-telegram text-base"></i>
-                    <span data-i18n="btn-tg-direct">Discuss Project in Telegram</span>
-                </a>
+            <div class="flex flex-col items-center w-full max-w-xl mx-auto">
+                <!-- Social Action Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center gap-4 w-full mb-4">
+                    <a href="https://t.me/secretyshka" target="_blank" class="glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
+                        <span data-i18n="btn-discuss-in">Discuss project in</span>
+                        <i class="fa-brands fa-telegram text-base"></i>
+                    </a>
+                    <a href="https://x.com/secretyshka" target="_blank" class="glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
+                        <span data-i18n="btn-discuss-in">Discuss project in</span>
+                        <i class="fa-brands fa-x-twitter text-base"></i>
+                    </a>
+                </div>
 
-                <div class="email-pill" id="copy-email" onclick="copyEmail()">
-                    <i class="fa-solid fa-envelope" id="mail-icon"></i>
+                <!-- Copy Email Button -->
+                <button type="button" id="copy-email" onclick="copyEmail()" class="glass-btn px-8 py-4 rounded-full text-xs font-bold tracking-wide w-full">
+                    <i class="fa-solid fa-envelope text-sm" id="mail-icon"></i>
                     <span id="email-text">secretg836@gmail.com</span>
-                </div>
+                </button>
                 <p class="copy-hint" data-i18n="copy-hint">Click to copy email</p>
-                
-                <div class="flex gap-8 md:gap-12" data-aos="zoom-in">
-                    <a href="https://t.me/secretyshka" target="_blank" class="social-link text-3xl md:text-4xl" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                    <a href="https://x.com/secretyshka" target="_blank" class="social-link text-3xl md:text-4xl" aria-label="X (Twitter)"><i class="fa-brands fa-square-x-twitter"></i></a>
-                </div>
             </div>
+
             <p class="mt-20 text-[10px] text-gray-600 uppercase tracking-widest font-black italic">© 2026 Secretyshka Edits.</p>
         </footer>
     </div>
@@ -718,12 +700,12 @@
         function copyEmail() {
             navigator.clipboard.writeText(email);
             const text = document.getElementById('email-text');
-            const pill = document.getElementById('copy-email');
+            const btn = document.getElementById('copy-email');
             text.innerText = (currentLang === 'ru') ? "Скопировано!" : "Copied!";
-            pill.style.background = "rgba(255, 255, 255, 0.16)";
+            btn.style.background = "rgba(255, 255, 255, 0.16)";
             setTimeout(() => { 
                 text.innerText = email; 
-                pill.style.background = "rgba(255, 255, 255, 0.03)"; 
+                btn.style.background = ""; 
             }, 2000);
         }
 
@@ -731,7 +713,6 @@
         const translations = {
             en: { 
                 "nav-vertical": "Vertical", "nav-horizontal": "Horizontal", "nav-skills": "Pipeline", "nav-faq": "FAQ", "btn-contact-nav": "Contact", 
-                "hero-badge": "Available for freelance projects",
                 "hero-title-1": "Video editing", "hero-title-2": "For your brand", "hero-desc": "High-end vertical content and cinematic motion design.", 
                 "btn-work": "View Projects", "btn-contact-main": "Contact Me", "sec-vertical": "Vertical", "sec-horizontal": "Horizontal", 
                 "proj-h1": "YouTube / Documentary Edit", "proj-h2": "Commercial & Motion",
@@ -743,12 +724,11 @@
                 "faq-q1": "How much does the service cost?", "faq-a1": "The price depends on the complexity of the project, the length of the footage, and the density of motion graphics. Contact me for a personal quote.",
                 "faq-q2": "What do I need to get started?", "faq-a2": "I will need your source footage, a brief description of the task, and any references or branding materials you have.",
                 "faq-q3": "How long does it take?", "faq-a3": "Usually, a vertical video takes 1-3 days, while a complex horizontal project or motion design can take up to a week.",
-                "btn-tg-direct": "Discuss Project in Telegram",
+                "btn-discuss-in": "Discuss project in",
                 "copy-hint": "Click to copy email", "footer-title": "Let's work" 
             },
             ru: { 
                 "nav-vertical": "Вертикальные", "nav-horizontal": "Горизонтальные", "nav-skills": "Стек", "nav-faq": "FAQ", "btn-contact-nav": "Контакты", 
-                "hero-badge": "Открыт для новых проектов",
                 "hero-title-1": "Монтаж видео", "hero-title-2": "Для бренда", "hero-desc": "Создаю удерживающий vertical-контент и кинематографичный моушн-дизайн.", 
                 "btn-work": "Смотреть работы", "btn-contact-main": "Связаться", "sec-vertical": "Вертикальные", "sec-horizontal": "Горизонтальные", 
                 "proj-h1": "YouTube / Документальный монтаж", "proj-h2": "Коммерция и моушн",
@@ -760,7 +740,7 @@
                 "faq-q1": "Сколько стоит работа?", "faq-a1": "Цена зависит от сложности проекта, хронометража исходников и плотности моушн-графики. Напишите мне для точного расчета.",
                 "faq-q2": "Что нужно для начала?", "faq-a2": "Понадобятся ваши исходные материалы, краткое описание задачи и референсы, если они есть.",
                 "faq-q3": "Какие сроки выполнения?", "faq-a3": "Обычно 1–3 дня на вертикальные ролики (Reels/Shorts) и до недели на сложные горизонтальные проекты.",
-                "btn-tg-direct": "Обсудить проект в Telegram",
+                "btn-discuss-in": "Обсудить проект в",
                 "copy-hint": "Нажмите, чтобы скопировать", "footer-title": "Поработаем?" 
             }
         };
@@ -818,19 +798,16 @@
             const backdrop = document.getElementById('preloader-backdrop');
             const navbar = document.getElementById('navbar');
 
-            // 1. Temporarily set navbar to its final position (invisible) to measure exact target coordinates
             navbar.style.transition = 'none';
             navbar.style.transform = 'translate(-50%, 0)';
             
             const startRect = flyingLogo.getBoundingClientRect();
             const endRect = targetLogo.getBoundingClientRect();
 
-            // Restore navbar starting offset for smooth slide-in
             navbar.style.transform = '';
-            void navbar.offsetHeight; // force reflow
+            void navbar.offsetHeight;
             navbar.style.transition = '';
 
-            // 2. Calculate delta & scale between center and header slot
             const startCenterX = startRect.left + startRect.width / 2;
             const startCenterY = startRect.top + startRect.height / 2;
             const endCenterX = endRect.left + endRect.width / 2;
@@ -840,14 +817,12 @@
             const deltaY = endCenterY - startCenterY;
             const scale = endRect.height / startRect.height;
 
-            // 3. Trigger backdrop fade, navbar appearance, and logo flight simultaneously
             backdrop.classList.add('fade-out');
             document.body.classList.remove('is-loading');
             document.body.classList.add('page-ready');
 
             flyingLogo.style.transform = `translate(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px)) scale(${scale})`;
 
-            // 4. Swap flying clone with actual navbar logo at the end of the curve
             setTimeout(() => {
                 targetLogo.classList.add('visible');
                 flyingLogo.classList.add('done');
