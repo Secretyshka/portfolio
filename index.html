@@ -127,18 +127,25 @@
                 z-index: 1;
                 will-change: transform, opacity;
                 opacity: 0;
-                transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
             }
 
-            /* Fade out smoothly during fast anchor jumps across multiple sections */
+            /* Dissolve into motion blur when jumping via header navigation */
             #scroll-logo-follower.anchor-jumping {
                 opacity: 0 !important;
-                transition: opacity 0.2s ease;
+                transition: opacity 0.22s cubic-bezier(0.4, 0, 1, 1);
             }
 
             #logo-blur-wrapper {
                 filter: url(#logo-motion-blur);
-                will-change: filter;
+                will-change: filter, transform;
+                transform: scale(1, 1);
+                transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            #scroll-logo-follower.anchor-jumping #logo-blur-wrapper {
+                transform: scale(0.86, 1.26);
+                transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1);
             }
 
             #assembled-logo-svg {
@@ -148,8 +155,8 @@
                 transform: translate(-50%, -50%) scale(1);
                 filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85));
                 transition: 
-                    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                    filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
                 will-change: transform, filter;
             }
 
@@ -828,14 +835,72 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         const logoFollower = document.getElementById('scroll-logo-follower');
+        const motionBlurNode = document.getElementById('motion-blur-node');
         let isAnchorJumping = false;
-        let anchorJumpTimer = null;
+        let anchorEarlyRevealTimer = null;
+        let anchorFallbackTimer = null;
+
+        let prevX = null;
+        let prevY = null;
+        let blurX = 0;
+        let blurY = 0;
+        let blurLoopRunning = false;
+
+        function decayMotionBlur() {
+            blurX *= 0.72;
+            blurY *= 0.72;
+
+            if (blurX < 0.08 && blurY < 0.08) {
+                blurX = 0;
+                blurY = 0;
+                if (motionBlurNode) motionBlurNode.setAttribute('stdDeviation', '0 0');
+                blurLoopRunning = false;
+                return;
+            }
+
+            if (motionBlurNode) {
+                motionBlurNode.setAttribute('stdDeviation', `${blurX.toFixed(2)} ${blurY.toFixed(2)}`);
+            }
+            requestAnimationFrame(decayMotionBlur);
+        }
+
+        function triggerBurstMotionBlur(bx, by) {
+            blurX = Math.max(blurX, bx);
+            blurY = Math.max(blurY, by);
+            if (motionBlurNode) {
+                motionBlurNode.setAttribute('stdDeviation', `${blurX.toFixed(2)} ${blurY.toFixed(2)}`);
+            }
+            if (!blurLoopRunning) {
+                blurLoopRunning = true;
+                requestAnimationFrame(decayMotionBlur);
+            }
+        }
+
+        function startAnchorDissolve() {
+            clearTimeout(anchorEarlyRevealTimer);
+            clearTimeout(anchorFallbackTimer);
+            isAnchorJumping = true;
+            // Dissolve into strong vertical motion blur
+            triggerBurstMotionBlur(4, 38);
+            logoFollower.classList.add('anchor-jumping');
+        }
+
+        function finishAnchorMaterialize() {
+            if (!isAnchorJumping) return;
+            isAnchorJumping = false;
+            prevX = null;
+            prevY = null;
+            // Snap into the destination slot while heavily motion-blurred, then quickly sharpen
+            updateZigZagLogo();
+            triggerBurstMotionBlur(3, 34);
+            logoFollower.classList.remove('anchor-jumping');
+        }
 
         // --- SMOOTH WHEEL SCROLL (LENIS) ---
         let lenis = null;
         if (typeof Lenis !== 'undefined') {
             lenis = new Lenis({
-                duration: 1.25,
+                duration: 1.2,
                 easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                 smoothWheel: true,
                 wheelMultiplier: 0.9,
@@ -850,7 +915,6 @@
             }
             requestAnimationFrame(raf);
 
-            // Prevent zig-zag thrashing when rapidly clicking header/nav links
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', (e) => {
                     const targetId = anchor.getAttribute('href');
@@ -859,46 +923,30 @@
                         if (targetEl) {
                             e.preventDefault();
 
-                            clearTimeout(anchorJumpTimer);
-                            isAnchorJumping = true;
-                            logoFollower.classList.add('anchor-jumping');
+                            const jumpDuration = 1.05;
+                            startAnchorDissolve();
 
                             lenis.scrollTo(targetEl, {
                                 offset: -90,
-                                duration: 1.15,
-                                onComplete: () => {
-                                    isAnchorJumping = false;
-                                    prevX = null;
-                                    prevY = null;
-                                    updateZigZagLogo();
-                                    logoFollower.classList.remove('anchor-jumping');
-                                }
+                                duration: jumpDuration,
+                                onComplete: finishAnchorMaterialize
                             });
 
-                            // Safety fallback if interrupted by user wheel scroll
-                            anchorJumpTimer = setTimeout(() => {
-                                if (isAnchorJumping) {
-                                    isAnchorJumping = false;
-                                    prevX = null;
-                                    prevY = null;
-                                    updateZigZagLogo();
-                                    logoFollower.classList.remove('anchor-jumping');
-                                }
-                            }, 1250);
+                            // Begin materializing slightly before scroll settles (~72% through) so it appears faster
+                            anchorEarlyRevealTimer = setTimeout(finishAnchorMaterialize, jumpDuration * 720);
+                            anchorFallbackTimer = setTimeout(finishAnchorMaterialize, jumpDuration * 1100);
                         }
                     }
                 });
             });
         }
 
-        // Interrupt anchor jump cleanly if user grabs wheel/touch mid-scroll
+        // Interrupt anchor jump cleanly if user grabs wheel mid-scroll
         window.addEventListener('wheel', () => {
             if (isAnchorJumping) {
-                isAnchorJumping = false;
-                clearTimeout(anchorJumpTimer);
-                prevX = null;
-                prevY = null;
-                logoFollower.classList.remove('anchor-jumping');
+                clearTimeout(anchorEarlyRevealTimer);
+                clearTimeout(anchorFallbackTimer);
+                finishAnchorMaterialize();
             }
         }, { passive: true });
 
@@ -1092,14 +1140,7 @@
 
         // --- ONE-TIME STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY (DESKTOP ONLY) ---
         const logoPieces = document.querySelectorAll('.logo-stroke-piece');
-        const motionBlurNode = document.getElementById('motion-blur-node');
         let maxReachedStage = 0;
-
-        let prevX = null;
-        let prevY = null;
-        let blurX = 0;
-        let blurY = 0;
-        let blurLoopRunning = false;
 
         function getAnchorCenter(el, fallbackXRatio, fallbackYDoc) {
             if (!el) return { x: window.innerWidth * fallbackXRatio, y: fallbackYDoc };
@@ -1133,24 +1174,6 @@
             });
         }
 
-        function decayMotionBlur() {
-            blurX *= 0.78;
-            blurY *= 0.78;
-
-            if (blurX < 0.08 && blurY < 0.08) {
-                blurX = 0;
-                blurY = 0;
-                if (motionBlurNode) motionBlurNode.setAttribute('stdDeviation', '0 0');
-                blurLoopRunning = false;
-                return;
-            }
-
-            if (motionBlurNode) {
-                motionBlurNode.setAttribute('stdDeviation', `${blurX.toFixed(2)} ${blurY.toFixed(2)}`);
-            }
-            requestAnimationFrame(decayMotionBlur);
-        }
-
         function updateZigZagLogo() {
             const vw = window.innerWidth;
             const isDesktop = vw >= 1024;
@@ -1162,7 +1185,6 @@
                 return;
             }
 
-            // While jumping via navbar link, don't thrash across intermediate zig-zag slots
             if (isAnchorJumping) return;
 
             const scrollY = window.scrollY;
@@ -1170,7 +1192,6 @@
             const docHeight = document.documentElement.scrollHeight;
             const viewCenterDocY = scrollY + vh * 0.5;
 
-            // 5 Zig-Zag Waypoints: Right -> Left -> Right -> Left (FAQ) -> Center (Footer)
             const slotR1 = getAnchorCenter(document.getElementById('slot-right-1'), 0.78, vh * 1.45);
             const slotL1 = getAnchorCenter(document.getElementById('slot-left-1'), 0.22, vh * 2.35);
             const slotR2 = getAnchorCenter(document.getElementById('slot-right-2'), 0.78, vh * 3.15);
@@ -1188,13 +1209,13 @@
             if (!hasScrolledPastHero) {
                 scrolledStage = 0;
             } else if (viewCenterDocY >= secFaqTop - vh * 0.12) {
-                scrolledStage = 4; // FAQ + Footer: all 9/9 strokes locked
+                scrolledStage = 4;
             } else if (viewCenterDocY >= secSkillsTop - vh * 0.12) {
-                scrolledStage = 3; // Pipeline: 7/9 strokes locked
+                scrolledStage = 3;
             } else if (viewCenterDocY >= secVerticalTop - vh * 0.12) {
-                scrolledStage = 2; // Vertical: 5/9 strokes locked
+                scrolledStage = 2;
             } else {
-                scrolledStage = 1; // Horizontal: 3/9 strokes locked
+                scrolledStage = 1;
             }
 
             unlockAssemblyStage(scrolledStage);
@@ -1221,25 +1242,21 @@
                 targetX = lerp(slotR1.x + 40, slotR1.x, t);
                 targetDocY = lerp(k1Y - 50, k1Y, t);
             } else if (viewCenterDocY <= k2Y) {
-                // 01 Horizontal (Right) -> 02 Vertical (Left)
                 const t = smoothStep(k1Y, k2Y, viewCenterDocY);
                 opacity = 1;
                 targetX = lerp(slotR1.x, slotL1.x, t);
                 targetDocY = lerp(k1Y, k2Y, t);
             } else if (viewCenterDocY <= k3Y) {
-                // 02 Vertical (Left) -> 03 Pipeline (Right)
                 const t = smoothStep(k2Y, k3Y, viewCenterDocY);
                 opacity = 1;
                 targetX = lerp(slotL1.x, slotR2.x, t);
                 targetDocY = lerp(k2Y, k3Y, t);
             } else if (viewCenterDocY <= k4Y) {
-                // 03 Pipeline (Right) -> 04 FAQ (Left)
                 const t = smoothStep(k3Y, k4Y, viewCenterDocY);
                 opacity = 1;
                 targetX = lerp(slotR2.x, slotL2.x, t);
                 targetDocY = lerp(k3Y, k4Y, t);
             } else {
-                // 04 FAQ (Left) -> Footer Contact (Center behind "Let's work")
                 footerBlend = smoothStep(k4Y, k5Y, viewCenterDocY);
                 opacity = 1;
                 targetX = lerp(slotL2.x, slotCenterFinal.x, footerBlend);
@@ -1255,13 +1272,7 @@
                 const targetBlurX = Math.min(26, dx * 0.65);
                 const targetBlurY = Math.min(20, dy * 0.45);
 
-                blurX = Math.max(blurX, targetBlurX);
-                blurY = Math.max(blurY, targetBlurY);
-
-                if ((blurX > 0.1 || blurY > 0.1) && !blurLoopRunning) {
-                    blurLoopRunning = true;
-                    requestAnimationFrame(decayMotionBlur);
-                }
+                triggerBurstMotionBlur(targetBlurX, targetBlurY);
             }
 
             prevX = targetX;
@@ -1298,7 +1309,6 @@
             const backdrop = document.getElementById('preloader-backdrop');
             const navbar = document.getElementById('navbar');
 
-            // Ensure page is at top while preloader still covers screen
             window.scrollTo(0, 0);
             if (lenis) lenis.scrollTo(0, { immediate: true });
 
