@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,6 +8,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <title>Secretyshka | Motion Design & Video Editing</title>
+
+    <!-- Force page to always start at the very top on reload -->
+    <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+    </script>
     
     <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -34,6 +42,13 @@
         html { 
             background-color: #030303; 
             height: 100%; 
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
         }
 
         body { 
@@ -67,6 +82,78 @@
         @keyframes floatOrb {
             0% { transform: translate(0, 0) scale(1); }
             100% { transform: translate(40px, 60px) scale(1.1); }
+        }
+
+        /* --- STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY + MOTION BLUR --- */
+        #scroll-logo-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform, opacity;
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #logo-blur-wrapper {
+            filter: url(#logo-motion-blur);
+            will-change: filter;
+        }
+
+        #assembled-logo-svg {
+            width: clamp(190px, 22vw, 310px);
+            height: auto;
+            overflow: visible;
+            transform: translate(-50%, -50%) scale(1);
+            filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85));
+            transition: 
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, filter;
+        }
+
+        /* Dimmed & slightly scaled up behind "Let's work" in the footer */
+        #scroll-logo-follower.behind-footer #assembled-logo-svg {
+            transform: translate(-50%, -50%) scale(1.15);
+            filter: brightness(0.42) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9));
+        }
+
+        @media (max-width: 1023px) {
+            #assembled-logo-svg {
+                width: 220px;
+            }
+        }
+
+        /* Discrete structural snap transition for each stroke */
+        .logo-stroke-piece {
+            transform-box: fill-box;
+            transform-origin: center center;
+            opacity: 0;
+            transform: translate3d(var(--ox, 0px), var(--oy, 0px), 0) rotate(var(--or, 0deg)) scale(0.4);
+            transition: 
+                transform 0.78s cubic-bezier(0.34, 1.4, 0.64, 1),
+                opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--delay, 0ms);
+            will-change: transform, opacity;
+        }
+
+        .logo-stroke-piece.assembled {
+            opacity: 1;
+            transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+        }
+
+        .logo-slot {
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .logo-slot {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 320px;
+                position: relative;
+            }
         }
 
         .site-wrapper {
@@ -210,7 +297,7 @@
 
         .card-overlay-info {
             position: absolute; bottom: 0; left: 0; right: 0;
-            padding: 24px;
+            padding: 20px;
             background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
             z-index: 4;
             display: flex; justify-content: space-between; align-items: flex-end;
@@ -227,7 +314,7 @@
 
         .play-icon {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
-            width: 64px; height: 64px; background: rgba(255,255,255,0.12);
+            width: 58px; height: 58px; background: rgba(255,255,255,0.12);
             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255,255,255,0.2); border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
@@ -237,17 +324,19 @@
 
         /* --- BENTO SKILLS GRID --- */
         .bento-card {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(15, 15, 15, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 1.75rem;
-            padding: 28px;
+            padding: 24px 28px;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
             overflow: hidden;
         }
         .bento-card:hover {
-            background: rgba(255, 255, 255, 0.045);
-            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(25, 25, 25, 0.85);
+            border-color: rgba(255, 255, 255, 0.2);
             transform: translateY(-4px);
         }
 
@@ -279,7 +368,7 @@
 
         /* --- GLASS BUTTONS --- */
         .glass-btn {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(18, 18, 18, 0.72);
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -290,7 +379,7 @@
             cursor: pointer;
         }
         .glass-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(35, 35, 35, 0.85);
             border-color: rgba(255, 255, 255, 0.3);
             box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.6);
             transform: translateY(-3px) scale(1.02);
@@ -307,11 +396,14 @@
 
         /* --- FAQ --- */
         .faq-item { 
-            background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08); 
+            background: rgba(15, 15, 15, 0.72); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08); 
             border-radius: 1.5rem; margin-bottom: 1rem; 
             transition: border-color 0.3s ease, background 0.3s ease;
         }
-        .faq-item.active { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.05); }
+        .faq-item.active { border-color: rgba(255, 255, 255, 0.22); background: rgba(25, 25, 25, 0.85); }
         .faq-trigger { 
             width: 100%; padding: 24px 32px; 
             display: grid; grid-template-columns: 1fr auto; 
@@ -337,12 +429,31 @@
             filter: blur(12px); opacity: 0; transform: translateY(15px); transition: 0.8s ease-out; 
         }
         .blur-word.visible { filter: blur(0px); opacity: 1; transform: translateY(0); }
-        .text-outline .blur-word { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25); color: transparent; }
+        .text-outline .blur-word { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
         .hero-title-responsive { font-size: clamp(2.4rem, 9.2vw, 108px); }
-        .footer-title-responsive { font-size: clamp(2.5rem, 10vw, 120px); max-width: 100%; overflow-wrap: break-word; line-height: 1.05; }
+        .footer-title-responsive { 
+            font-size: clamp(2.5rem, 10vw, 120px); 
+            max-width: 100%; 
+            overflow-wrap: break-word; 
+            line-height: 1.05;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, filter;
+        }
 
-        .copy-hint { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); margin-top: 0.75rem; font-weight: 700; }
+        /* Glow & Scale on "Let's work" text when hovering contact buttons */
+        #footer-title.text-glow {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 55px rgba(255, 255, 255, 0.35));
+        }
+        #footer-title.text-glow .blur-word {
+            color: #ffffff;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 1);
+        }
+
+        .copy-hint { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.45); margin-top: 0.75rem; font-weight: 700; }
         
         #backToTop { 
             position: fixed; bottom: calc(28px + var(--safe-bottom)); right: 28px; 
@@ -350,6 +461,7 @@
             display: flex; align-items: center; justify-content: center; 
             z-index: 99; opacity: 0; visibility: hidden; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
             box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            cursor: pointer;
         }
         #backToTop.show { opacity: 1; visibility: visible; }
         #backToTop:hover { transform: translateY(-4px); }
@@ -371,10 +483,70 @@
 </head>
 <body class="is-loading">
 
+    <!-- Hidden SVG Filter Definition for Directional Motion Blur -->
+    <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+        <defs>
+            <filter id="logo-motion-blur" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+                <feGaussianBlur id="motion-blur-node" in="SourceGraphic" stdDeviation="0 0" />
+            </filter>
+        </defs>
+    </svg>
+
     <!-- Ambient Glow -->
     <div class="ambient-bg">
         <div class="ambient-orb orb-1"></div>
         <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <!-- Step-by-Step Zig-Zag Logo Follower (9 Strokes of 秒 assembled once on scroll down) -->
+    <div id="scroll-logo-follower" aria-hidden="true">
+        <div id="logo-blur-wrapper">
+            <svg id="assembled-logo-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- STAGE 1 (Horizontal Section): Core Left Trunk & Top Bars (3 pieces) -->
+                <g class="logo-stroke-piece" data-stage="1" style="--ox: 90px; --oy: -110px; --or: -28deg; --delay: 0ms;">
+                    <path d="M32 52 L134 36 L138 56 L36 72 Z" fill="#52525b"/>
+                    <path d="M24 44 L126 28 L130 48 L28 64 Z" fill="#ffffff"/>
+                </g>
+                <g class="logo-stroke-piece" data-stage="1" style="--ox: -120px; --oy: -40px; --or: 20deg; --delay: 90ms;">
+                    <path d="M28 106 L134 106 L134 126 L28 126 Z" fill="#52525b"/>
+                    <path d="M20 98 L126 98 L126 118 L20 118 Z" fill="#ffffff"/>
+                </g>
+                <g class="logo-stroke-piece" data-stage="1" style="--ox: 0px; --oy: 140px; --or: -12deg; --delay: 180ms;">
+                    <path d="M74 52 L96 52 L96 294 L74 294 Z" fill="#52525b"/>
+                    <path d="M66 44 L88 44 L88 286 L66 286 Z" fill="#ffffff"/>
+                </g>
+
+                <!-- STAGE 2 (Vertical Section): Left Sweeps Complete Left Radical 禾 (+2 pieces) -->
+                <g class="logo-stroke-piece" data-stage="2" style="--ox: -130px; --oy: 90px; --or: -36deg; --delay: 60ms;">
+                    <path d="M76 122 L95 128 C82 175 62 212 34 242 L20 226 C46 198 64 164 76 122 Z" fill="#52525b"/>
+                    <path d="M68 114 L87 120 C74 167 54 204 26 234 L12 218 C38 190 56 156 68 114 Z" fill="#ffffff"/>
+                </g>
+                <g class="logo-stroke-piece" data-stage="2" style="--ox: 80px; --oy: 80px; --or: 42deg; --delay: 160ms;">
+                    <path d="M94 146 L134 182 L120 198 L82 162 Z" fill="#52525b"/>
+                    <path d="M86 138 L126 174 L112 190 L74 154 Z" fill="#ffffff"/>
+                </g>
+
+                <!-- STAGE 3 (Pipeline Section): Right Hook & Inner Stroke (+2 pieces) -->
+                <g class="logo-stroke-piece" data-stage="3" style="--ox: 110px; --oy: -120px; --or: 24deg; --delay: 60ms;">
+                    <path d="M206 38 L228 38 L228 190 C228 206 218 214 202 214 L182 214 L182 194 L198 194 C204 194 206 191 206 184 Z" fill="#52525b"/>
+                    <path d="M198 30 L220 30 L220 182 C220 198 210 206 194 206 L174 206 L174 186 L190 186 C196 186 198 183 198 176 Z" fill="#ffffff"/>
+                </g>
+                <g class="logo-stroke-piece" data-stage="3" style="--ox: -70px; --oy: -90px; --or: -30deg; --delay: 160ms;">
+                    <path d="M162 84 L183 90 C174 128 160 160 142 184 L126 170 C142 148 154 118 162 84 Z" fill="#52525b"/>
+                    <path d="M154 76 L175 82 C166 120 152 152 134 176 L118 162 C134 140 146 110 154 76 Z" fill="#ffffff"/>
+                </g>
+
+                <!-- STAGE 4 (FAQ & Contact Center): Final Outer & Bottom Sweeps Lock 秒 (+2 pieces) -->
+                <g class="logo-stroke-piece" data-stage="4" style="--ox: 140px; --oy: -70px; --or: 38deg; --delay: 80ms;">
+                    <path d="M254 82 C274 106 290 134 300 164 L280 172 C270 144 256 118 238 96 Z" fill="#52525b"/>
+                    <path d="M246 74 C266 98 282 126 292 156 L272 164 C262 136 248 110 230 88 Z" fill="#ffffff"/>
+                </g>
+                <g class="logo-stroke-piece" data-stage="4" style="--ox: 120px; --oy: 130px; --or: 28deg; --delay: 190ms;">
+                    <path d="M262 178 L283 188 C254 246 202 280 132 292 L128 271 C190 260 236 230 262 178 Z" fill="#52525b"/>
+                    <path d="M254 170 L275 180 C246 238 194 272 124 284 L120 263 C182 252 228 222 254 170 Z" fill="#ffffff"/>
+                </g>
+            </svg>
+        </div>
     </div>
 
     <!-- Preloader Backdrop + Flying Logo -->
@@ -404,12 +576,12 @@
         </div>
     </div>
 
-    <a href="#" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+    <a href="#hero-sec" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
 
     <!-- Navbar -->
     <nav id="navbar">
         <div class="flex justify-between items-center w-full">
-            <a href="#" id="nav-logo-link" class="block h-8 transition-opacity hover:opacity-75">
+            <a href="#hero-sec" id="nav-logo-link" class="block h-8 transition-opacity hover:opacity-75">
                 <img src="./logo small.png" alt="Logo" id="nav-logo-img" class="h-full w-auto block">
             </a>
             
@@ -435,8 +607,8 @@
     </nav>
 
     <div class="site-wrapper">
-        <!-- Hero -->
-        <header class="min-h-screen flex flex-col items-center justify-center relative px-6 text-center pt-20">
+        <!-- Hero (No Logo Yet) -->
+        <header id="hero-sec" class="min-h-screen flex flex-col items-center justify-center relative px-6 text-center pt-20">
             <div class="z-10 w-full max-w-5xl">
                 <h1 class="hero-title-responsive font-black mb-6 tracking-tighter uppercase leading-[0.9] italic">
                     <span class="block blur-target" data-i18n="hero-title-1">Video editing</span>
@@ -456,93 +628,112 @@
         </header>
 
         <main class="max-w-[1400px] mx-auto px-6 py-20">
-            <!-- Horizontal Section -->
-            <section id="horizontal" class="mb-32">
+            <!-- 01. Horizontal Section: Content Left (7 cols), Logo Stage Right (5 cols) -->
+            <section id="horizontal" class="mb-36">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-horizontal">Horizontal</h2>
                     <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">01 / 16:9</span>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div data-aos="fade-up" class="video-card aspect-video spotlight-card" onclick="openVideo(0)">
-                        <img src="./hor1.png" alt="Horizontal project 1">
-                        <video class="preview-vid" src="./hor1.mp4" muted loop playsinline preload="none"></video>
-                        <div class="play-icon"><i class="fa-solid fa-play"></i></div>
-                        <div class="card-overlay-info">
-                            <span class="text-xs font-bold tracking-wide text-white/90" data-i18n="proj-h1">YouTube / Documentary Edit</span>
-                            <span class="tag-badge">After Effects</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 flex flex-col gap-8">
+                        <div data-aos="fade-up" class="video-card aspect-video spotlight-card" onclick="openVideo(0)">
+                            <img src="./hor1.png" alt="Horizontal project 1">
+                            <video class="preview-vid" src="./hor1.mp4" muted loop playsinline preload="none"></video>
+                            <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+                            <div class="card-overlay-info">
+                                <span class="text-xs font-bold tracking-wide text-white/90" data-i18n="proj-h1">YouTube / Documentary Edit</span>
+                                <span class="tag-badge">After Effects</span>
+                            </div>
+                        </div>
+                        <div data-aos="fade-up" data-aos-delay="120" class="video-card aspect-video spotlight-card" onclick="openVideo(1)">
+                            <img src="./hor2.png" alt="Horizontal project 2">
+                            <video class="preview-vid" src="./hor2.mp4" muted loop playsinline preload="none"></video>
+                            <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+                            <div class="card-overlay-info">
+                                <span class="text-xs font-bold tracking-wide text-white/90" data-i18n="proj-h2">Commercial & Motion</span>
+                                <span class="tag-badge">AE + Blender</span>
+                            </div>
                         </div>
                     </div>
-                    <div data-aos="fade-up" data-aos-delay="150" class="video-card aspect-video spotlight-card" onclick="openVideo(1)">
-                        <img src="./hor2.png" alt="Horizontal project 2">
-                        <video class="preview-vid" src="./hor2.mp4" muted loop playsinline preload="none"></video>
-                        <div class="play-icon"><i class="fa-solid fa-play"></i></div>
-                        <div class="card-overlay-info">
-                            <span class="text-xs font-bold tracking-wide text-white/90" data-i18n="proj-h2">Commercial & Motion</span>
-                            <span class="tag-badge">AE + Blender</span>
-                        </div>
-                    </div>
+                    <!-- Right Logo Stage (Stage 1: 3/9 strokes) -->
+                    <div class="lg:col-span-5 logo-slot min-h-[460px]" id="slot-right-1"></div>
                 </div>
             </section>
 
-            <!-- Vertical Section -->
-            <section id="vertical" class="mb-32 flex flex-col items-center">
+            <!-- 02. Vertical Section: Logo Stage Left (5 cols), Content Right (7 cols) -->
+            <section id="vertical" class="mb-36">
                 <div class="section-header w-full flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-vertical">Vertical</h2>
                     <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">02 / 9:16</span>
                 </div>
-                <div class="grid grid-cols-2 gap-5 md:gap-10 max-w-[740px] w-full">
-                    <div data-aos="fade-up" class="video-card aspect-[9/16] spotlight-card" onclick="openVideo(2)">
-                        <img src="./vert1.png" alt="Vertical project 1">
-                        <video class="preview-vid" src="./vert1.mp4" muted loop playsinline preload="none"></video>
-                        <div class="play-icon"><i class="fa-solid fa-play"></i></div>
-                        <div class="card-overlay-info">
-                            <span class="tag-badge">Retention Reels</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Logo Stage (Stage 2: 5/9 strokes) -->
+                    <div class="lg:col-span-5 logo-slot min-h-[460px] order-2 lg:order-1" id="slot-left-1"></div>
+                    
+                    <div class="lg:col-span-7 grid grid-cols-2 gap-5 md:gap-8 order-1 lg:order-2">
+                        <div data-aos="fade-up" class="video-card aspect-[9/16] spotlight-card" onclick="openVideo(2)">
+                            <img src="./vert1.png" alt="Vertical project 1">
+                            <video class="preview-vid" src="./vert1.mp4" muted loop playsinline preload="none"></video>
+                            <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+                            <div class="card-overlay-info">
+                                <span class="tag-badge">Retention Reels</span>
+                            </div>
                         </div>
-                    </div>
-                    <div data-aos="fade-up" data-aos-delay="150" class="video-card aspect-[9/16] spotlight-card" onclick="openVideo(3)">
-                        <img src="./vert2.png" alt="Vertical project 2">
-                        <video class="preview-vid" src="./vert2.mp4" muted loop playsinline preload="none"></video>
-                        <div class="play-icon"><i class="fa-solid fa-play"></i></div>
-                        <div class="card-overlay-info">
-                            <span class="tag-badge">Dynamic Motion</span>
+                        <div data-aos="fade-up" data-aos-delay="150" class="video-card aspect-[9/16] spotlight-card" onclick="openVideo(3)">
+                            <img src="./vert2.png" alt="Vertical project 2">
+                            <video class="preview-vid" src="./vert2.mp4" muted loop playsinline preload="none"></video>
+                            <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+                            <div class="card-overlay-info">
+                                <span class="tag-badge">Dynamic Motion</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Pipeline & Skills Bento Section -->
-            <section id="skills" class="mb-32">
+            <!-- 03. Pipeline & Skills Section: Content Left (7 cols), Logo Stage Right (5 cols) -->
+            <section id="skills" class="mb-36">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-skills">Pipeline & Tools</h2>
                     <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">03 / Stack</span>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bento-card" data-aos="fade-up">
-                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-5 text-white">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 flex flex-col gap-5">
+                        <div class="bento-card flex items-start gap-5" data-aos="fade-up">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold mb-1.5" data-i18n="skill-1-t">Motion & Compositing</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n="skill-1-d">Keyframe animation, 2D/3D camera tracking, speed-ramps, and custom visual effects in After Effects.</p>
+                            </div>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-2" data-i18n="skill-1-t">Motion & Compositing</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed" data-i18n="skill-1-d">Keyframe animation, 2D/3D camera tracking, speed-ramps, and custom visual effects in After Effects.</p>
-                    </div>
-                    <div class="bento-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-5 text-white">
-                            <i class="fa-solid fa-cube"></i>
+                        <div class="bento-card flex items-start gap-5" data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold mb-1.5" data-i18n="skill-2-t">3D Elements</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n="skill-2-d">Custom 3D scenes, product renders, and seamless CGI integrations built in Blender.</p>
+                            </div>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-2" data-i18n="skill-2-t">3D Elements</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed" data-i18n="skill-2-d">Custom 3D scenes, product renders, and seamless CGI integrations built in Blender.</p>
-                    </div>
-                    <div class="bento-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-5 text-white">
-                            <i class="fa-solid fa-sliders"></i>
+                        <div class="bento-card flex items-start gap-5" data-aos="fade-up" data-aos-delay="200">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                                <i class="fa-solid fa-sliders"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold mb-1.5" data-i18n="skill-3-t">Sound & Pacing</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n="skill-3-d">Layered SFX, dynamic rhythm, and high-retention storytelling in Premiere Pro.</p>
+                            </div>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-2" data-i18n="skill-3-t">Sound & Pacing</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed" data-i18n="skill-3-d">Layered SFX, dynamic rhythm, and high-retention storytelling in Premiere Pro.</p>
                     </div>
+                    <!-- Right Logo Stage (Stage 3: 7/9 strokes) -->
+                    <div class="lg:col-span-5 logo-slot min-h-[420px]" id="slot-right-2"></div>
                 </div>
             </section>
 
-            <!-- FAQ Section -->
-            <section id="faq" class="mb-32 max-w-4xl mx-auto">
+            <!-- 04. FAQ Section -->
+            <section id="faq" class="mb-20 max-w-4xl mx-auto">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-faq">Common Questions</h2>
                     <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">04 / Info</span>
@@ -579,40 +770,93 @@
             </section>
         </main>
 
-        <!-- Footer -->
-        <footer id="contact" class="py-24 px-4 sm:px-6 text-center border-t border-white/5 relative z-10">
-            <h2 class="font-black uppercase mb-10 italic text-outline blur-target footer-title-responsive" data-i18n="footer-title">Let's work</h2>
+        <!-- Footer: Logo lands behind "Let's work" title -->
+        <footer id="contact" class="pt-28 pb-28 px-4 sm:px-6 text-center border-t border-white/5 relative z-10">
+            <div class="relative flex items-center justify-center mb-10">
+                <!-- Anchor point right behind the title -->
+                <div id="slot-center-final" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
+                <h2 id="footer-title" class="font-black uppercase italic text-outline blur-target footer-title-responsive" data-i18n="footer-title">Let's work</h2>
+            </div>
             
-            <div class="flex flex-col items-center w-full max-w-xl mx-auto">
+            <div class="flex flex-col items-center w-full max-w-xl mx-auto relative z-10">
                 <!-- Social Action Buttons -->
                 <div class="flex flex-col sm:flex-row justify-center gap-4 w-full mb-4">
-                    <a href="https://t.me/secretyshka" target="_blank" class="glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
+                    <a href="https://t.me/secretyshka" target="_blank" class="contact-trigger-btn glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
                         <span data-i18n="btn-discuss-in">Discuss project in</span>
                         <i class="fa-brands fa-telegram text-base"></i>
                     </a>
-                    <a href="https://x.com/secretyshka" target="_blank" class="glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
+                    <a href="https://x.com/secretyshka" target="_blank" class="contact-trigger-btn glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
                         <span data-i18n="btn-discuss-in">Discuss project in</span>
                         <i class="fa-brands fa-x-twitter text-base"></i>
                     </a>
                 </div>
 
                 <!-- Copy Email Button -->
-                <button type="button" id="copy-email" onclick="copyEmail()" class="glass-btn px-8 py-4 rounded-full text-xs font-bold tracking-wide w-full">
+                <button type="button" id="copy-email" onclick="copyEmail()" class="contact-trigger-btn glass-btn px-8 py-4 rounded-full text-xs font-bold tracking-wide w-full">
                     <i class="fa-solid fa-envelope text-sm" id="mail-icon"></i>
                     <span id="email-text">secretg836@gmail.com</span>
                 </button>
                 <p class="copy-hint" data-i18n="copy-hint">Click to copy email</p>
             </div>
 
-            <p class="mt-20 text-[10px] text-gray-600 uppercase tracking-widest font-black italic">© 2026 Secretyshka Edits.</p>
+            <p class="mt-20 text-[10px] text-gray-500 uppercase tracking-widest font-black italic relative z-10">© 2026 Secretyshka Edits.</p>
         </footer>
     </div>
 
+    <!-- Smooth Inertial Scroll (Lenis) + AOS -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
+        // --- SMOOTH WHEEL SCROLL (LENIS) ---
+        let lenis = null;
+        if (typeof Lenis !== 'undefined') {
+            lenis = new Lenis({
+                duration: 1.25,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothWheel: true,
+                wheelMultiplier: 0.9,
+                touchMultiplier: 1.5
+            });
+
+            // Force Lenis to top immediately on page init
+            lenis.scrollTo(0, { immediate: true });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Smooth anchor links via Lenis
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    const targetId = anchor.getAttribute('href');
+                    if (targetId && targetId.length > 1) {
+                        const targetEl = document.querySelector(targetId);
+                        if (targetEl) {
+                            e.preventDefault();
+                            lenis.scrollTo(targetEl, { offset: -90, duration: 1.4 });
+                        }
+                    }
+                });
+            });
+        }
+
+        // --- CONTACT BUTTONS HOVER -> GLOW & SCALE ON "LET'S WORK" TEXT ---
+        const footerTitle = document.getElementById('footer-title');
+        document.querySelectorAll('.contact-trigger-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                footerTitle.classList.add('text-glow');
+            });
+            btn.addEventListener('mouseleave', () => {
+                footerTitle.classList.remove('text-glow');
+            });
+        });
+
         // --- FAQ ---
         function toggleFaq(el) {
             el.parentElement.classList.toggle('active');
+            setTimeout(() => requestAnimationFrame(updateZigZagLogo), 420);
         }
 
         // --- VIDEO MODAL & GALLERY NAVIGATION ---
@@ -639,6 +883,7 @@
             modal.style.display = 'flex';
             requestAnimationFrame(() => modal.classList.add('active'));
             document.body.style.overflow = 'hidden';
+            if (lenis) lenis.stop();
         }
 
         function switchVideo(dir) {
@@ -663,6 +908,7 @@
                 nativePlayer.src = '';
             }, 350);
             document.body.style.overflow = 'auto';
+            if (lenis) lenis.start();
         }
 
         document.addEventListener('keydown', (e) => {
@@ -702,7 +948,7 @@
             const text = document.getElementById('email-text');
             const btn = document.getElementById('copy-email');
             text.innerText = (currentLang === 'ru') ? "Скопировано!" : "Copied!";
-            btn.style.background = "rgba(255, 255, 255, 0.16)";
+            btn.style.background = "rgba(255, 255, 255, 0.2)";
             setTimeout(() => { 
                 text.innerText = email; 
                 btn.style.background = ""; 
@@ -784,14 +1030,206 @@
             });
         }
 
-        window.onscroll = function() {
+        // --- ONE-TIME STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY + DIRECTIONAL MOTION BLUR ---
+        const logoFollower = document.getElementById('scroll-logo-follower');
+        const logoPieces = document.querySelectorAll('.logo-stroke-piece');
+        const motionBlurNode = document.getElementById('motion-blur-node');
+        let maxReachedStage = 0;
+
+        let prevX = null;
+        let prevY = null;
+        let blurX = 0;
+        let blurY = 0;
+        let blurLoopRunning = false;
+
+        function getAnchorCenter(el, fallbackXRatio, fallbackYDoc) {
+            if (!el) return { x: window.innerWidth * fallbackXRatio, y: fallbackYDoc };
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) {
+                return { x: window.innerWidth * fallbackXRatio, y: fallbackYDoc };
+            }
+            return {
+                x: rect.left + rect.width / 2,
+                y: rect.top + window.scrollY + rect.height / 2
+            };
+        }
+
+        function smoothStep(edge0, edge1, x) {
+            const t = Math.max(0, Math.min(1, (x - edge0) / Math.max(1, edge1 - edge0)));
+            return t * t * (3 - 2 * t);
+        }
+
+        function lerp(a, b, t) {
+            return a + (b - a) * t;
+        }
+
+        function unlockAssemblyStage(stage) {
+            if (stage <= maxReachedStage) return;
+            maxReachedStage = stage;
+            logoPieces.forEach(piece => {
+                const pieceStage = parseInt(piece.dataset.stage, 10);
+                if (pieceStage <= maxReachedStage) {
+                    piece.classList.add('assembled');
+                }
+            });
+        }
+
+        function decayMotionBlur() {
+            blurX *= 0.78;
+            blurY *= 0.78;
+
+            if (blurX < 0.08 && blurY < 0.08) {
+                blurX = 0;
+                blurY = 0;
+                if (motionBlurNode) motionBlurNode.setAttribute('stdDeviation', '0 0');
+                blurLoopRunning = false;
+                return;
+            }
+
+            if (motionBlurNode) {
+                motionBlurNode.setAttribute('stdDeviation', `${blurX.toFixed(2)} ${blurY.toFixed(2)}`);
+            }
+            requestAnimationFrame(decayMotionBlur);
+        }
+
+        function updateZigZagLogo() {
+            const scrollY = window.scrollY;
+            const vh = window.innerHeight;
+            const vw = window.innerWidth;
+            const isDesktop = vw >= 1024;
+            const docHeight = document.documentElement.scrollHeight;
+            const maxScroll = Math.max(1, docHeight - vh);
+
+            const viewCenterDocY = scrollY + vh * 0.5;
+
+            const slotR1 = getAnchorCenter(document.getElementById('slot-right-1'), 0.78, vh * 1.45);
+            const slotL1 = getAnchorCenter(document.getElementById('slot-left-1'), 0.22, vh * 2.35);
+            const slotR2 = getAnchorCenter(document.getElementById('slot-right-2'), 0.78, vh * 3.15);
+            const slotCenterFinal = getAnchorCenter(document.getElementById('slot-center-final'), 0.5, docHeight - 360);
+
+            const secHorizontalTop = document.getElementById('horizontal').offsetTop;
+            const secVerticalTop = document.getElementById('vertical').offsetTop;
+            const secSkillsTop = document.getElementById('skills').offsetTop;
+            const secFaqTop = document.getElementById('faq').offsetTop;
+
+            const hasScrolledPastHero = scrollY > 180 && viewCenterDocY >= secHorizontalTop + vh * 0.05;
+
+            let scrolledStage = 0;
+            if (!hasScrolledPastHero) {
+                scrolledStage = 0;
+            } else if (viewCenterDocY >= secFaqTop - vh * 0.12) {
+                scrolledStage = 4;
+            } else if (viewCenterDocY >= secSkillsTop - vh * 0.12) {
+                scrolledStage = 3;
+            } else if (viewCenterDocY >= secVerticalTop - vh * 0.12) {
+                scrolledStage = 2;
+            } else {
+                scrolledStage = 1;
+            }
+
+            unlockAssemblyStage(scrolledStage);
+
+            const k0Y = secHorizontalTop + vh * 0.05;
+            const k1Y = slotR1.y;
+            const k2Y = slotL1.y;
+            const k3Y = slotR2.y;
+            const k4Y = slotCenterFinal.y;
+
+            let targetX = vw * 0.5;
+            let targetDocY = viewCenterDocY;
+            let opacity = 0;
+            let footerBlend = 0;
+
+            if (!isDesktop) {
+                if (scrolledStage === 0) {
+                    opacity = 0;
+                    targetX = vw * 0.5;
+                    targetDocY = viewCenterDocY;
+                } else {
+                    const mobileProgress = Math.max(0, Math.min(1, (scrollY - 180) / Math.max(1, maxScroll - 180)));
+                    opacity = 0.24;
+                    targetX = vw * (0.5 + Math.sin(mobileProgress * Math.PI * 2.5) * 0.22);
+                    
+                    footerBlend = smoothStep(k4Y - vh * 0.65, k4Y - vh * 0.3, viewCenterDocY);
+                    targetX = lerp(targetX, vw * 0.5, footerBlend);
+                    targetDocY = lerp(viewCenterDocY, slotCenterFinal.y, footerBlend);
+                    opacity = lerp(opacity, 1, footerBlend);
+                }
+            } else {
+                if (scrolledStage === 0) {
+                    opacity = 0;
+                    targetX = slotR1.x + 50;
+                    targetDocY = k1Y - 70;
+                } else if (viewCenterDocY <= k1Y) {
+                    const t = smoothStep(k0Y, k1Y, viewCenterDocY);
+                    opacity = Math.min(1, t * 2.2);
+                    targetX = lerp(slotR1.x + 40, slotR1.x, t);
+                    targetDocY = lerp(k1Y - 50, k1Y, t);
+                } else if (viewCenterDocY <= k2Y) {
+                    const t = smoothStep(k1Y, k2Y, viewCenterDocY);
+                    opacity = 1;
+                    targetX = lerp(slotR1.x, slotL1.x, t);
+                    targetDocY = lerp(k1Y, k2Y, t);
+                } else if (viewCenterDocY <= k3Y) {
+                    const t = smoothStep(k2Y, k3Y, viewCenterDocY);
+                    opacity = 1;
+                    targetX = lerp(slotL1.x, slotR2.x, t);
+                    targetDocY = lerp(k2Y, k3Y, t);
+                } else {
+                    footerBlend = smoothStep(k3Y, k4Y, viewCenterDocY);
+                    opacity = 1;
+                    targetX = lerp(slotR2.x, slotCenterFinal.x, footerBlend);
+                    targetDocY = lerp(k3Y, k4Y, footerBlend);
+                }
+            }
+
+            const viewportY = targetDocY - scrollY;
+
+            if (opacity > 0.05 && prevX !== null && prevY !== null) {
+                const dx = Math.abs(targetX - prevX);
+                const dy = Math.abs(viewportY - prevY);
+
+                const targetBlurX = Math.min(26, dx * 0.65);
+                const targetBlurY = Math.min(20, dy * 0.45);
+
+                blurX = Math.max(blurX, targetBlurX);
+                blurY = Math.max(blurY, targetBlurY);
+
+                if ((blurX > 0.1 || blurY > 0.1) && !blurLoopRunning) {
+                    blurLoopRunning = true;
+                    requestAnimationFrame(decayMotionBlur);
+                }
+            }
+
+            prevX = targetX;
+            prevY = viewportY;
+
+            logoFollower.classList.toggle('behind-footer', footerBlend > 0.72);
+
+            logoFollower.style.opacity = opacity.toFixed(2);
+            logoFollower.style.transform = `translate3d(${targetX.toFixed(1)}px, ${viewportY.toFixed(1)}px, 0)`;
+        }
+
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             const btt = document.getElementById('backToTop');
             nav.classList.toggle('scrolled', window.pageYOffset > 50);
             btt.classList.toggle('show', window.pageYOffset > 400);
-        };
 
-        // --- SEAMLESS LOGO FLY ANIMATION ---
+            if (!scrollTicking) {
+                requestAnimationFrame(() => {
+                    updateZigZagLogo();
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => requestAnimationFrame(updateZigZagLogo));
+        window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+
+        // --- SEAMLESS LOGO FLY ANIMATION (PRELOADER TO HEADER) ---
         function runLogoTransition() {
             const flyingLogo = document.getElementById('flying-logo');
             const targetLogo = document.getElementById('nav-logo-img');
@@ -831,6 +1269,9 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            window.scrollTo(0, 0);
+            if (lenis) lenis.scrollTo(0, { immediate: true });
+
             const slider = document.getElementById('lang-slider');
             const btnEn = document.getElementById('txt-en');
             const btnRu = document.getElementById('txt-ru');
@@ -838,10 +1279,13 @@
             if (currentLang === 'en') { btnEn.classList.add('lang-active-text'); btnRu.classList.remove('lang-active-text'); }
             else { btnRu.classList.add('lang-active-text'); btnEn.classList.remove('lang-active-text'); }
 
+            updateZigZagLogo();
+
             setTimeout(() => {
                 runLogoTransition();
                 changeLang(currentLang, true);
                 AOS.init({ duration: 1000, once: true, offset: 60 });
+                setTimeout(updateZigZagLogo, 150);
             }, 850);
         });
     </script>
