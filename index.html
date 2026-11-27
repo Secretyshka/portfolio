@@ -84,44 +84,45 @@
             100% { transform: translate(40px, 60px) scale(1.1); }
         }
 
-        /* --- STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY + MOTION BLUR --- */
+        /* --- STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY (DESKTOP ONLY) --- */
         #scroll-logo-follower {
-            position: fixed;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: 1;
-            will-change: transform, opacity;
-            opacity: 0;
-            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            display: none;
         }
 
-        #logo-blur-wrapper {
-            filter: url(#logo-motion-blur);
-            will-change: filter;
-        }
+        @media (min-width: 1024px) {
+            #scroll-logo-follower {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                z-index: 1;
+                will-change: transform, opacity;
+                opacity: 0;
+                transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            }
 
-        #assembled-logo-svg {
-            width: clamp(190px, 22vw, 310px);
-            height: auto;
-            overflow: visible;
-            transform: translate(-50%, -50%) scale(1);
-            filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85));
-            transition: 
-                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, filter;
-        }
+            #logo-blur-wrapper {
+                filter: url(#logo-motion-blur);
+                will-change: filter;
+            }
 
-        /* Dimmed & slightly scaled up behind "Let's work" in the footer */
-        #scroll-logo-follower.behind-footer #assembled-logo-svg {
-            transform: translate(-50%, -50%) scale(1.15);
-            filter: brightness(0.42) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9));
-        }
-
-        @media (max-width: 1023px) {
             #assembled-logo-svg {
-                width: 220px;
+                width: clamp(190px, 22vw, 310px);
+                height: auto;
+                overflow: visible;
+                transform: translate(-50%, -50%) scale(1);
+                filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85));
+                transition: 
+                    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                will-change: transform, filter;
+            }
+
+            /* Dimmed & slightly scaled up behind "Let's work" in the footer */
+            #scroll-logo-follower.behind-footer #assembled-logo-svg {
+                transform: translate(-50%, -50%) scale(1.15);
+                filter: brightness(0.42) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9));
             }
         }
 
@@ -483,7 +484,7 @@
 </head>
 <body class="is-loading">
 
-    <!-- Hidden SVG Filter Definition for Directional Motion Blur -->
+    <!-- Hidden SVG Filter Definition for Directional Motion Blur (Desktop) -->
     <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
         <defs>
             <filter id="logo-motion-blur" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
@@ -498,7 +499,7 @@
         <div class="ambient-orb orb-2"></div>
     </div>
 
-    <!-- Step-by-Step Zig-Zag Logo Follower (9 Strokes of 秒 assembled once on scroll down) -->
+    <!-- Step-by-Step Zig-Zag Logo Follower (Desktop only: >= 1024px) -->
     <div id="scroll-logo-follower" aria-hidden="true">
         <div id="logo-blur-wrapper">
             <svg id="assembled-logo-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -607,7 +608,7 @@
     </nav>
 
     <div class="site-wrapper">
-        <!-- Hero (No Logo Yet) -->
+        <!-- Hero -->
         <header id="hero-sec" class="min-h-screen flex flex-col items-center justify-center relative px-6 text-center pt-20">
             <div class="z-10 w-full max-w-5xl">
                 <h1 class="hero-title-responsive font-black mb-6 tracking-tighter uppercase leading-[0.9] italic">
@@ -628,7 +629,7 @@
         </header>
 
         <main class="max-w-[1400px] mx-auto px-6 py-20">
-            <!-- 01. Horizontal Section: Content Left (7 cols), Logo Stage Right (5 cols) -->
+            <!-- 01. Horizontal Section: Content Left (7 cols), Logo Stage Right (5 cols on desktop) -->
             <section id="horizontal" class="mb-36">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-horizontal">Horizontal</h2>
@@ -660,7 +661,7 @@
                 </div>
             </section>
 
-            <!-- 02. Vertical Section: Logo Stage Left (5 cols), Content Right (7 cols) -->
+            <!-- 02. Vertical Section: Logo Stage Left (5 cols on desktop), Content Right (7 cols) -->
             <section id="vertical" class="mb-36">
                 <div class="section-header w-full flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-vertical">Vertical</h2>
@@ -691,7 +692,7 @@
                 </div>
             </section>
 
-            <!-- 03. Pipeline & Skills Section: Content Left (7 cols), Logo Stage Right (5 cols) -->
+            <!-- 03. Pipeline & Skills Section: Content Left (7 cols), Logo Stage Right (5 cols on desktop) -->
             <section id="skills" class="mb-36">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-skills">Pipeline & Tools</h2>
@@ -770,11 +771,11 @@
             </section>
         </main>
 
-        <!-- Footer: Logo lands behind "Let's work" title -->
-        <footer id="contact" class="pt-28 pb-28 px-4 sm:px-6 text-center border-t border-white/5 relative z-10">
+        <!-- Footer: Logo lands behind "Let's work" title on desktop -->
+        <footer id="contact" class="pt-24 lg:pt-28 pb-28 px-4 sm:px-6 text-center border-t border-white/5 relative z-10">
             <div class="relative flex items-center justify-center mb-10">
-                <!-- Anchor point right behind the title -->
-                <div id="slot-center-final" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
+                <!-- Anchor point right behind the title (used on desktop) -->
+                <div id="slot-center-final" class="hidden lg:flex absolute inset-0 pointer-events-none items-center justify-center"></div>
                 <h2 id="footer-title" class="font-black uppercase italic text-outline blur-target footer-title-responsive" data-i18n="footer-title">Let's work</h2>
             </div>
             
@@ -818,7 +819,6 @@
                 touchMultiplier: 1.5
             });
 
-            // Force Lenis to top immediately on page init
             lenis.scrollTo(0, { immediate: true });
 
             function raf(time) {
@@ -827,7 +827,6 @@
             }
             requestAnimationFrame(raf);
 
-            // Smooth anchor links via Lenis
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', (e) => {
                     const targetId = anchor.getAttribute('href');
@@ -1030,7 +1029,7 @@
             });
         }
 
-        // --- ONE-TIME STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY + DIRECTIONAL MOTION BLUR ---
+        // --- ONE-TIME STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY (DESKTOP ONLY) ---
         const logoFollower = document.getElementById('scroll-logo-follower');
         const logoPieces = document.querySelectorAll('.logo-stroke-piece');
         const motionBlurNode = document.getElementById('motion-blur-node');
@@ -1093,13 +1092,20 @@
         }
 
         function updateZigZagLogo() {
-            const scrollY = window.scrollY;
-            const vh = window.innerHeight;
             const vw = window.innerWidth;
             const isDesktop = vw >= 1024;
-            const docHeight = document.documentElement.scrollHeight;
-            const maxScroll = Math.max(1, docHeight - vh);
 
+            // Completely skip on mobile/tablet (< 1024px) for smooth native scrolling
+            if (!isDesktop) {
+                logoFollower.style.opacity = '0';
+                prevX = null;
+                prevY = null;
+                return;
+            }
+
+            const scrollY = window.scrollY;
+            const vh = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
             const viewCenterDocY = scrollY + vh * 0.5;
 
             const slotR1 = getAnchorCenter(document.getElementById('slot-right-1'), 0.78, vh * 1.45);
@@ -1140,47 +1146,30 @@
             let opacity = 0;
             let footerBlend = 0;
 
-            if (!isDesktop) {
-                if (scrolledStage === 0) {
-                    opacity = 0;
-                    targetX = vw * 0.5;
-                    targetDocY = viewCenterDocY;
-                } else {
-                    const mobileProgress = Math.max(0, Math.min(1, (scrollY - 180) / Math.max(1, maxScroll - 180)));
-                    opacity = 0.24;
-                    targetX = vw * (0.5 + Math.sin(mobileProgress * Math.PI * 2.5) * 0.22);
-                    
-                    footerBlend = smoothStep(k4Y - vh * 0.65, k4Y - vh * 0.3, viewCenterDocY);
-                    targetX = lerp(targetX, vw * 0.5, footerBlend);
-                    targetDocY = lerp(viewCenterDocY, slotCenterFinal.y, footerBlend);
-                    opacity = lerp(opacity, 1, footerBlend);
-                }
+            if (scrolledStage === 0) {
+                opacity = 0;
+                targetX = slotR1.x + 50;
+                targetDocY = k1Y - 70;
+            } else if (viewCenterDocY <= k1Y) {
+                const t = smoothStep(k0Y, k1Y, viewCenterDocY);
+                opacity = Math.min(1, t * 2.2);
+                targetX = lerp(slotR1.x + 40, slotR1.x, t);
+                targetDocY = lerp(k1Y - 50, k1Y, t);
+            } else if (viewCenterDocY <= k2Y) {
+                const t = smoothStep(k1Y, k2Y, viewCenterDocY);
+                opacity = 1;
+                targetX = lerp(slotR1.x, slotL1.x, t);
+                targetDocY = lerp(k1Y, k2Y, t);
+            } else if (viewCenterDocY <= k3Y) {
+                const t = smoothStep(k2Y, k3Y, viewCenterDocY);
+                opacity = 1;
+                targetX = lerp(slotL1.x, slotR2.x, t);
+                targetDocY = lerp(k2Y, k3Y, t);
             } else {
-                if (scrolledStage === 0) {
-                    opacity = 0;
-                    targetX = slotR1.x + 50;
-                    targetDocY = k1Y - 70;
-                } else if (viewCenterDocY <= k1Y) {
-                    const t = smoothStep(k0Y, k1Y, viewCenterDocY);
-                    opacity = Math.min(1, t * 2.2);
-                    targetX = lerp(slotR1.x + 40, slotR1.x, t);
-                    targetDocY = lerp(k1Y - 50, k1Y, t);
-                } else if (viewCenterDocY <= k2Y) {
-                    const t = smoothStep(k1Y, k2Y, viewCenterDocY);
-                    opacity = 1;
-                    targetX = lerp(slotR1.x, slotL1.x, t);
-                    targetDocY = lerp(k1Y, k2Y, t);
-                } else if (viewCenterDocY <= k3Y) {
-                    const t = smoothStep(k2Y, k3Y, viewCenterDocY);
-                    opacity = 1;
-                    targetX = lerp(slotL1.x, slotR2.x, t);
-                    targetDocY = lerp(k2Y, k3Y, t);
-                } else {
-                    footerBlend = smoothStep(k3Y, k4Y, viewCenterDocY);
-                    opacity = 1;
-                    targetX = lerp(slotR2.x, slotCenterFinal.x, footerBlend);
-                    targetDocY = lerp(k3Y, k4Y, footerBlend);
-                }
+                footerBlend = smoothStep(k3Y, k4Y, viewCenterDocY);
+                opacity = 1;
+                targetX = lerp(slotR2.x, slotCenterFinal.x, footerBlend);
+                targetDocY = lerp(k3Y, k4Y, footerBlend);
             }
 
             const viewportY = targetDocY - scrollY;
