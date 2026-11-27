@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -9,12 +9,40 @@
     
     <title>Secretyshka | Motion Design & Video Editing</title>
 
-    <!-- Force page to always start at the very top on reload -->
+    <style>
+        /* Critical inline preloader lock to prevent any flash or scroll jump on reload */
+        html.is-loading, html.is-loading body {
+            background-color: #030303 !important;
+            overflow: hidden !important;
+            height: 100dvh !important;
+        }
+        #preloader-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            background: #030303;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
+        }
+        #flying-logo {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            height: 54px;
+            width: auto;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: none;
+        }
+    </style>
+
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
-        window.scrollTo(0, 0);
     </script>
     
     <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
@@ -99,7 +127,13 @@
                 z-index: 1;
                 will-change: transform, opacity;
                 opacity: 0;
-                transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+                transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            /* Fade out smoothly during fast anchor jumps across multiple sections */
+            #scroll-logo-follower.anchor-jumping {
+                opacity: 0 !important;
+                transition: opacity 0.2s ease;
             }
 
             #logo-blur-wrapper {
@@ -170,17 +204,6 @@
         section { scroll-margin-top: 110px; }
 
         /* --- SEAMLESS PRELOADER & FLYING LOGO --- */
-        #preloader-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 9990;
-            background: #030303;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
-        }
         #preloader-backdrop.fade-out {
             opacity: 0;
             visibility: hidden;
@@ -208,17 +231,8 @@
         }
         @keyframes progressSlide { 100% { transform: translateX(0); } }
 
-        /* Flying Logo Element */
         #flying-logo {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            height: 54px;
-            width: auto;
-            z-index: 9999;
-            transform: translate(-50%, -50%) scale(1);
             transform-origin: center center;
-            pointer-events: none;
             will-change: transform, top, left, height;
             transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
@@ -227,7 +241,7 @@
         }
 
         /* Navbar initial & ready states */
-        body.is-loading #navbar { 
+        html.is-loading #navbar { 
             transform: translate(-50%, -30px); 
             opacity: 0; 
         }
@@ -482,7 +496,7 @@
         }
     </style>
 </head>
-<body class="is-loading">
+<body>
 
     <!-- Hidden SVG Filter Definition for Directional Motion Blur (Desktop) -->
     <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
@@ -503,7 +517,7 @@
     <div id="scroll-logo-follower" aria-hidden="true">
         <div id="logo-blur-wrapper">
             <svg id="assembled-logo-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- STAGE 1 (Horizontal Section): Core Left Trunk & Top Bars (3 pieces) -->
+                <!-- STAGE 1 (01 Horizontal -> Right): Core Left Trunk & Top Bars (3 pieces) -->
                 <g class="logo-stroke-piece" data-stage="1" style="--ox: 90px; --oy: -110px; --or: -28deg; --delay: 0ms;">
                     <path d="M32 52 L134 36 L138 56 L36 72 Z" fill="#52525b"/>
                     <path d="M24 44 L126 28 L130 48 L28 64 Z" fill="#ffffff"/>
@@ -517,7 +531,7 @@
                     <path d="M66 44 L88 44 L88 286 L66 286 Z" fill="#ffffff"/>
                 </g>
 
-                <!-- STAGE 2 (Vertical Section): Left Sweeps Complete Left Radical 禾 (+2 pieces) -->
+                <!-- STAGE 2 (02 Vertical -> Left): Left Sweeps Complete Left Radical 禾 (+2 pieces) -->
                 <g class="logo-stroke-piece" data-stage="2" style="--ox: -130px; --oy: 90px; --or: -36deg; --delay: 60ms;">
                     <path d="M76 122 L95 128 C82 175 62 212 34 242 L20 226 C46 198 64 164 76 122 Z" fill="#52525b"/>
                     <path d="M68 114 L87 120 C74 167 54 204 26 234 L12 218 C38 190 56 156 68 114 Z" fill="#ffffff"/>
@@ -527,7 +541,7 @@
                     <path d="M86 138 L126 174 L112 190 L74 154 Z" fill="#ffffff"/>
                 </g>
 
-                <!-- STAGE 3 (Pipeline Section): Right Hook & Inner Stroke (+2 pieces) -->
+                <!-- STAGE 3 (03 Pipeline -> Right): Right Hook & Inner Stroke (+2 pieces) -->
                 <g class="logo-stroke-piece" data-stage="3" style="--ox: 110px; --oy: -120px; --or: 24deg; --delay: 60ms;">
                     <path d="M206 38 L228 38 L228 190 C228 206 218 214 202 214 L182 214 L182 194 L198 194 C204 194 206 191 206 184 Z" fill="#52525b"/>
                     <path d="M198 30 L220 30 L220 182 C220 198 210 206 194 206 L174 206 L174 186 L190 186 C196 186 198 183 198 176 Z" fill="#ffffff"/>
@@ -537,7 +551,7 @@
                     <path d="M154 76 L175 82 C166 120 152 152 134 176 L118 162 C134 140 146 110 154 76 Z" fill="#ffffff"/>
                 </g>
 
-                <!-- STAGE 4 (FAQ & Contact Center): Final Outer & Bottom Sweeps Lock 秒 (+2 pieces) -->
+                <!-- STAGE 4 (04 FAQ -> Left, then Footer -> Center): Final Outer & Bottom Sweeps Lock 秒 (+2 pieces) -->
                 <g class="logo-stroke-piece" data-stage="4" style="--ox: 140px; --oy: -70px; --or: 38deg; --delay: 80ms;">
                     <path d="M254 82 C274 106 290 134 300 164 L280 172 C270 144 256 118 238 96 Z" fill="#52525b"/>
                     <path d="M246 74 C266 98 282 126 292 156 L272 164 C262 136 248 110 230 88 Z" fill="#ffffff"/>
@@ -733,38 +747,43 @@
                 </div>
             </section>
 
-            <!-- 04. FAQ Section -->
-            <section id="faq" class="mb-20 max-w-4xl mx-auto">
+            <!-- 04. FAQ Section: Logo Stage Left (5 cols on desktop), Questions Right (7 cols) -->
+            <section id="faq" class="mb-24">
                 <div class="section-header flex justify-between items-end mb-12 border-b border-white/10 pb-8">
                     <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter blur-target" data-i18n="sec-faq">Common Questions</h2>
                     <span class="section-number text-gray-600 font-bold uppercase tracking-widest text-[10px] italic">04 / Info</span>
                 </div>
-                <div class="space-y-4">
-                    <div class="faq-item" data-aos="fade-up">
-                        <div class="faq-trigger" onclick="toggleFaq(this)">
-                            <span class="faq-title" data-i18n="faq-q1">How much does the service cost?</span>
-                            <span class="faq-plus"></span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Logo Stage (Stage 4: all 9/9 strokes assembled) -->
+                    <div class="lg:col-span-5 logo-slot min-h-[360px] order-2 lg:order-1" id="slot-left-2"></div>
+
+                    <div class="lg:col-span-7 space-y-4 order-1 lg:order-2">
+                        <div class="faq-item" data-aos="fade-up">
+                            <div class="faq-trigger" onclick="toggleFaq(this)">
+                                <span class="faq-title" data-i18n="faq-q1">How much does the service cost?</span>
+                                <span class="faq-plus"></span>
+                            </div>
+                            <div class="faq-content">
+                                <div class="faq-inner" data-i18n="faq-a1">The price depends on the complexity of the project, the length of the footage, and the density of motion graphics. Contact me for a personal quote.</div>
+                            </div>
                         </div>
-                        <div class="faq-content">
-                            <div class="faq-inner" data-i18n="faq-a1">The price depends on the complexity of the project, the length of the footage, and the density of motion graphics. Contact me for a personal quote.</div>
+                        <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                            <div class="faq-trigger" onclick="toggleFaq(this)">
+                                <span class="faq-title" data-i18n="faq-q2">What do I need to get started?</span>
+                                <span class="faq-plus"></span>
+                            </div>
+                            <div class="faq-content">
+                                <div class="faq-inner" data-i18n="faq-a2">I will need your source footage, a brief description of the task, and any references or branding materials you have.</div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
-                        <div class="faq-trigger" onclick="toggleFaq(this)">
-                            <span class="faq-title" data-i18n="faq-q2">What do I need to get started?</span>
-                            <span class="faq-plus"></span>
-                        </div>
-                        <div class="faq-content">
-                            <div class="faq-inner" data-i18n="faq-a2">I will need your source footage, a brief description of the task, and any references or branding materials you have.</div>
-                        </div>
-                    </div>
-                    <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
-                        <div class="faq-trigger" onclick="toggleFaq(this)">
-                            <span class="faq-title" data-i18n="faq-q3">How long does it take?</span>
-                            <span class="faq-plus"></span>
-                        </div>
-                        <div class="faq-content">
-                            <div class="faq-inner" data-i18n="faq-a3">Usually, a vertical video takes 1-3 days, while a complex horizontal project or motion design can take up to a week.</div>
+                        <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                            <div class="faq-trigger" onclick="toggleFaq(this)">
+                                <span class="faq-title" data-i18n="faq-q3">How long does it take?</span>
+                                <span class="faq-plus"></span>
+                            </div>
+                            <div class="faq-content">
+                                <div class="faq-inner" data-i18n="faq-a3">Usually, a vertical video takes 1-3 days, while a complex horizontal project or motion design can take up to a week.</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -808,6 +827,10 @@
     <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
+        const logoFollower = document.getElementById('scroll-logo-follower');
+        let isAnchorJumping = false;
+        let anchorJumpTimer = null;
+
         // --- SMOOTH WHEEL SCROLL (LENIS) ---
         let lenis = null;
         if (typeof Lenis !== 'undefined') {
@@ -827,6 +850,7 @@
             }
             requestAnimationFrame(raf);
 
+            // Prevent zig-zag thrashing when rapidly clicking header/nav links
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', (e) => {
                     const targetId = anchor.getAttribute('href');
@@ -834,12 +858,49 @@
                         const targetEl = document.querySelector(targetId);
                         if (targetEl) {
                             e.preventDefault();
-                            lenis.scrollTo(targetEl, { offset: -90, duration: 1.4 });
+
+                            clearTimeout(anchorJumpTimer);
+                            isAnchorJumping = true;
+                            logoFollower.classList.add('anchor-jumping');
+
+                            lenis.scrollTo(targetEl, {
+                                offset: -90,
+                                duration: 1.15,
+                                onComplete: () => {
+                                    isAnchorJumping = false;
+                                    prevX = null;
+                                    prevY = null;
+                                    updateZigZagLogo();
+                                    logoFollower.classList.remove('anchor-jumping');
+                                }
+                            });
+
+                            // Safety fallback if interrupted by user wheel scroll
+                            anchorJumpTimer = setTimeout(() => {
+                                if (isAnchorJumping) {
+                                    isAnchorJumping = false;
+                                    prevX = null;
+                                    prevY = null;
+                                    updateZigZagLogo();
+                                    logoFollower.classList.remove('anchor-jumping');
+                                }
+                            }, 1250);
                         }
                     }
                 });
             });
         }
+
+        // Interrupt anchor jump cleanly if user grabs wheel/touch mid-scroll
+        window.addEventListener('wheel', () => {
+            if (isAnchorJumping) {
+                isAnchorJumping = false;
+                clearTimeout(anchorJumpTimer);
+                prevX = null;
+                prevY = null;
+                logoFollower.classList.remove('anchor-jumping');
+            }
+        }, { passive: true });
 
         // --- CONTACT BUTTONS HOVER -> GLOW & SCALE ON "LET'S WORK" TEXT ---
         const footerTitle = document.getElementById('footer-title');
@@ -1030,7 +1091,6 @@
         }
 
         // --- ONE-TIME STEP-BY-STEP ZIG-ZAG LOGO ASSEMBLY (DESKTOP ONLY) ---
-        const logoFollower = document.getElementById('scroll-logo-follower');
         const logoPieces = document.querySelectorAll('.logo-stroke-piece');
         const motionBlurNode = document.getElementById('motion-blur-node');
         let maxReachedStage = 0;
@@ -1095,22 +1155,26 @@
             const vw = window.innerWidth;
             const isDesktop = vw >= 1024;
 
-            // Completely skip on mobile/tablet (< 1024px) for smooth native scrolling
-            if (!isDesktop) {
+            if (!isDesktop || document.documentElement.classList.contains('is-loading')) {
                 logoFollower.style.opacity = '0';
                 prevX = null;
                 prevY = null;
                 return;
             }
 
+            // While jumping via navbar link, don't thrash across intermediate zig-zag slots
+            if (isAnchorJumping) return;
+
             const scrollY = window.scrollY;
             const vh = window.innerHeight;
             const docHeight = document.documentElement.scrollHeight;
             const viewCenterDocY = scrollY + vh * 0.5;
 
+            // 5 Zig-Zag Waypoints: Right -> Left -> Right -> Left (FAQ) -> Center (Footer)
             const slotR1 = getAnchorCenter(document.getElementById('slot-right-1'), 0.78, vh * 1.45);
             const slotL1 = getAnchorCenter(document.getElementById('slot-left-1'), 0.22, vh * 2.35);
             const slotR2 = getAnchorCenter(document.getElementById('slot-right-2'), 0.78, vh * 3.15);
+            const slotL2 = getAnchorCenter(document.getElementById('slot-left-2'), 0.22, vh * 3.95);
             const slotCenterFinal = getAnchorCenter(document.getElementById('slot-center-final'), 0.5, docHeight - 360);
 
             const secHorizontalTop = document.getElementById('horizontal').offsetTop;
@@ -1124,13 +1188,13 @@
             if (!hasScrolledPastHero) {
                 scrolledStage = 0;
             } else if (viewCenterDocY >= secFaqTop - vh * 0.12) {
-                scrolledStage = 4;
+                scrolledStage = 4; // FAQ + Footer: all 9/9 strokes locked
             } else if (viewCenterDocY >= secSkillsTop - vh * 0.12) {
-                scrolledStage = 3;
+                scrolledStage = 3; // Pipeline: 7/9 strokes locked
             } else if (viewCenterDocY >= secVerticalTop - vh * 0.12) {
-                scrolledStage = 2;
+                scrolledStage = 2; // Vertical: 5/9 strokes locked
             } else {
-                scrolledStage = 1;
+                scrolledStage = 1; // Horizontal: 3/9 strokes locked
             }
 
             unlockAssemblyStage(scrolledStage);
@@ -1139,7 +1203,8 @@
             const k1Y = slotR1.y;
             const k2Y = slotL1.y;
             const k3Y = slotR2.y;
-            const k4Y = slotCenterFinal.y;
+            const k4Y = slotL2.y;
+            const k5Y = slotCenterFinal.y;
 
             let targetX = vw * 0.5;
             let targetDocY = viewCenterDocY;
@@ -1156,20 +1221,29 @@
                 targetX = lerp(slotR1.x + 40, slotR1.x, t);
                 targetDocY = lerp(k1Y - 50, k1Y, t);
             } else if (viewCenterDocY <= k2Y) {
+                // 01 Horizontal (Right) -> 02 Vertical (Left)
                 const t = smoothStep(k1Y, k2Y, viewCenterDocY);
                 opacity = 1;
                 targetX = lerp(slotR1.x, slotL1.x, t);
                 targetDocY = lerp(k1Y, k2Y, t);
             } else if (viewCenterDocY <= k3Y) {
+                // 02 Vertical (Left) -> 03 Pipeline (Right)
                 const t = smoothStep(k2Y, k3Y, viewCenterDocY);
                 opacity = 1;
                 targetX = lerp(slotL1.x, slotR2.x, t);
                 targetDocY = lerp(k2Y, k3Y, t);
-            } else {
-                footerBlend = smoothStep(k3Y, k4Y, viewCenterDocY);
+            } else if (viewCenterDocY <= k4Y) {
+                // 03 Pipeline (Right) -> 04 FAQ (Left)
+                const t = smoothStep(k3Y, k4Y, viewCenterDocY);
                 opacity = 1;
-                targetX = lerp(slotR2.x, slotCenterFinal.x, footerBlend);
-                targetDocY = lerp(k3Y, k4Y, footerBlend);
+                targetX = lerp(slotR2.x, slotL2.x, t);
+                targetDocY = lerp(k3Y, k4Y, t);
+            } else {
+                // 04 FAQ (Left) -> Footer Contact (Center behind "Let's work")
+                footerBlend = smoothStep(k4Y, k5Y, viewCenterDocY);
+                opacity = 1;
+                targetX = lerp(slotL2.x, slotCenterFinal.x, footerBlend);
+                targetDocY = lerp(k4Y, k5Y, footerBlend);
             }
 
             const viewportY = targetDocY - scrollY;
@@ -1216,7 +1290,6 @@
         }, { passive: true });
 
         window.addEventListener('resize', () => requestAnimationFrame(updateZigZagLogo));
-        window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
 
         // --- SEAMLESS LOGO FLY ANIMATION (PRELOADER TO HEADER) ---
         function runLogoTransition() {
@@ -1224,6 +1297,10 @@
             const targetLogo = document.getElementById('nav-logo-img');
             const backdrop = document.getElementById('preloader-backdrop');
             const navbar = document.getElementById('navbar');
+
+            // Ensure page is at top while preloader still covers screen
+            window.scrollTo(0, 0);
+            if (lenis) lenis.scrollTo(0, { immediate: true });
 
             navbar.style.transition = 'none';
             navbar.style.transform = 'translate(-50%, 0)';
@@ -1245,7 +1322,7 @@
             const scale = endRect.height / startRect.height;
 
             backdrop.classList.add('fade-out');
-            document.body.classList.remove('is-loading');
+            document.documentElement.classList.remove('is-loading');
             document.body.classList.add('page-ready');
 
             flyingLogo.style.transform = `translate(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px)) scale(${scale})`;
@@ -1267,8 +1344,6 @@
             slider.style.transform = (currentLang === 'en') ? 'translateX(0)' : 'translateX(100%)';
             if (currentLang === 'en') { btnEn.classList.add('lang-active-text'); btnRu.classList.remove('lang-active-text'); }
             else { btnRu.classList.add('lang-active-text'); btnEn.classList.remove('lang-active-text'); }
-
-            updateZigZagLogo();
 
             setTimeout(() => {
                 runLogoTransition();
