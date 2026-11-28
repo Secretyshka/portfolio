@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>Secretyshka | Privacy Policy</title>
+
+    <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap');
+
+        body {
+            margin: 0;
+            background-color: #030303;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+        }
+
+        #lang-slider {
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .lang-active-text { color: #000 !important; }
+    </style>
+</head>
+<body class="px-6 py-12 md:py-20">
+    <div class="max-w-3xl mx-auto">
+        <!-- Top Bar -->
+        <div class="flex justify-between items-center mb-14">
+            <a href="./index.html" class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.2em] text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span data-i18n="back">Back to Portfolio</span>
+            </a>
+
+            <div class="relative flex bg-white/10 p-1 rounded-xl border border-white/10 w-[86px] h-[34px] overflow-hidden">
+                <div id="lang-slider" class="absolute top-1 left-1 bottom-1 w-[40px] bg-white rounded-lg z-0"></div>
+                <button onclick="setDocLang('en')" class="relative z-10 w-1/2 text-[10px] font-black" id="btn-en">EN</button>
+                <button onclick="setDocLang('ru')" class="relative z-10 w-1/2 text-[10px] font-black" id="btn-ru">RU</button>
+            </div>
+        </div>
+
+        <!-- Document Content -->
+        <div class="glass-card p-8 sm:p-12">
+            <p class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-3" data-i18n="updated">Last updated: November 2026</p>
+            <h1 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter italic mb-10" data-i18n="title">Privacy Policy</h1>
+
+            <div id="content-en" class="space-y-8 text-sm sm:text-base text-gray-300 leading-relaxed">
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">1. General Provisions</h2>
+                    <p>This Privacy Policy explains how personal data submitted through the contact form on <strong>secretyshka.com</strong> (operated by Vadim Tatarenko / Secretyshka Edits) is collected, used, and protected.</p>
+                </div>
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">2. Data Collected</h2>
+                    <p>When you submit a project inquiry via the website form, we collect only the information you voluntarily provide: your name, contact details (Telegram handle or email address), and project description.</p>
+                </div>
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">3. Purpose of Processing</h2>
+                    <p>Your data is used solely to review your project request, prepare a quote, and contact you regarding video editing or motion design services. Your data is never sold, rented, or shared with third-party marketing services.</p>
+                </div>
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">4. Storage & Deletion</h2>
+                    <p>Form submissions are transmitted securely via HTTPS to the operator's private Telegram notification bot. You may request the deletion of your contact details and correspondence at any time by writing to <a href="mailto:secretg836@gmail.com" class="text-white underline">secretg836@gmail.com</a> or <a href="https://t.me/secretyshka" target="_blank" class="text-white underline">@secretyshka</a>.</p>
+                </div>
+            </div>
+
+            <div id="content-ru" class="space-y-8 text-sm sm:text-base text-gray-300 leading-relaxed hidden">
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">1. Общие положения</h2>
+                    <p>Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных пользователей, оставляющих заявку через форму обратной связи на сайте <strong>secretyshka.com</strong> (оператор — Татаренко Вадим / Secretyshka Edits).</p>
+                </div>
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">2. Какие данные собираются</h2>
+                    <p>При отправке заявки через форму на сайте обрабатываются исключительно те данные, которые вы указываете добровольно: ваше имя, контакт для связи (Telegram или адрес электронной почты) и описание задачи.</p>
+                </div>
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">3. Цели обработки</h2>
+                    <p>Персональные данные используются только для связи с вами, оценки стоимости и обсуждения деталей заказа по видеомонтажу и моушн-дизайну. Данные не передаются третьим лицам и не используются для рекламных рассылок.</p>
+                </div>
+                <div>
+                    <h2 class="text-white font-extrabold text-lg mb-2">4. Хранение и удаление данных</h2>
+                    <p>Данные из формы передаются по защищённому протоколу HTTPS. Вы в любой момент можете отозвать согласие и запросить удаление ваших контактных данных, написав на <a href="mailto:secretg836@gmail.com" class="text-white underline">secretg836@gmail.com</a> или в Telegram <a href="https://t.me/secretyshka" target="_blank" class="text-white underline">@secretyshka</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dict = {
+            en: { back: "Back to Portfolio", updated: "Last updated: November 2026", title: "Privacy Policy" },
+            ru: { back: "Вернуться в портфолио", updated: "Обновлено: Ноябрь 2026", title: "Политика конфиденциальности" }
+        };
+
+        function setDocLang(lang) {
+            const slider = document.getElementById('lang-slider');
+            const btnEn = document.getElementById('btn-en');
+            const btnRu = document.getElementById('btn-ru');
+            const contentEn = document.getElementById('content-en');
+            const contentRu = document.getElementById('content-ru');
+
+            slider.style.transform = lang === 'en' ? 'translateX(0)' : 'translateX(100%)';
+            if (lang === 'en') {
+                btnEn.classList.add('lang-active-text');
+                btnRu.classList.remove('lang-active-text');
+                contentEn.classList.remove('hidden');
+                contentRu.classList.add('hidden');
+            } else {
+                btnRu.classList.add('lang-active-text');
+                btnEn.classList.remove('lang-active-text');
+                contentRu.classList.remove('hidden');
+                contentEn.classList.add('hidden');
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[lang][key]) el.textContent = dict[lang][key];
+            });
+
+            history.replaceState(null, '', `#${lang}`);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const hashLang = window.location.hash.replace('#', '');
+            const initialLang = (hashLang === 'ru' || hashLang === 'en')
+                ? hashLang
+                : (localStorage.getItem('prefLang') || 'en');
+            setDocLang(initialLang);
+        });
+    </script>
+</body>
+</html>
