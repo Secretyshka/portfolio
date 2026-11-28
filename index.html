@@ -412,7 +412,7 @@
             color: #000000;
         }
 
-        /* --- MINIMALIST CONTACT FORM (INSPIRED BY AURVO.WORK) --- */
+        /* --- MINIMALIST CONTACT FORM --- */
         .minimal-field-group {
             position: relative;
             width: 100%;
@@ -488,10 +488,10 @@
             transform: rotate(45deg) translate(-0.5px, -0.5px);
         }
 
-        /* Circular Submit Button (Signature Style) */
+        /* Circular Submit Button */
         .circle-submit-btn {
-            width: 138px;
-            height: 138px;
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
             background: #ffffff;
             color: #000000;
@@ -588,7 +588,7 @@
             will-change: transform, filter;
         }
 
-        /* Glow & Scale on "Let's work" text when hovering contact controls */
+        /* Glow & Scale on "Let's work" text */
         #footer-title.text-glow {
             transform: scale(1.08);
             filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 55px rgba(255, 255, 255, 0.35));
@@ -623,7 +623,7 @@
             header .hero-actions { width: 100%; max-width: 300px; margin-left: auto; margin-right: auto; }
             .faq-trigger { padding: 20px 24px; }
             .faq-inner { padding: 0 24px 24px 24px; }
-            .circle-submit-btn { width: 124px; height: 124px; }
+            .circle-submit-btn { width: 120px; height: 120px; }
         }
     </style>
 </head>
@@ -917,84 +917,86 @@
             </section>
         </main>
 
-        <!-- Footer: Minimalist Inquiry Form + Quick Contacts -->
-        <footer id="contact" class="pt-24 lg:pt-28 pb-28 px-4 sm:px-6 text-center border-t border-white/5 relative z-10">
-            <div class="relative flex items-center justify-center mb-14">
-                <div id="slot-center-final" class="hidden lg:flex absolute inset-0 pointer-events-none items-center justify-center"></div>
-                <h2 id="footer-title" class="font-black uppercase italic text-outline blur-target footer-title-responsive" data-i18n="footer-title">Let's work</h2>
-            </div>
+        <!-- Footer: Two-Column Layout (Form Left, Direct Contacts Right) -->
+        <footer id="contact" class="pt-24 lg:pt-28 pb-24 px-6 border-t border-white/5 relative z-10">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="relative flex items-center justify-center mb-16">
+                    <div id="slot-center-final" class="hidden lg:flex absolute inset-0 pointer-events-none items-center justify-center"></div>
+                    <h2 id="footer-title" class="font-black uppercase italic text-outline blur-target footer-title-responsive text-center" data-i18n="footer-title">Let's work</h2>
+                </div>
 
-            <!-- Minimalist Telegram Lead Form -->
-            <form id="lead-form" class="w-full max-w-2xl mx-auto mb-16 relative z-10" novalidate>
-                <!-- Hidden honeypot field against spam bots -->
-                <input type="text" name="website" id="hp-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative z-10">
+                    <!-- Left Column: Minimalist Telegram Lead Form -->
+                    <div class="lg:col-span-7">
+                        <form id="lead-form" class="w-full" novalidate>
+                            <!-- Hidden honeypot field against spam bots -->
+                            <input type="text" name="website" id="hp-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
 
-                <div class="space-y-8 mb-8">
-                    <div class="minimal-field-group">
-                        <input type="text" id="lead-name" name="name" required maxlength="100" class="minimal-input contact-trigger-btn" placeholder="Your name" data-i18n-placeholder="form-name">
+                            <div class="space-y-7 mb-8">
+                                <div class="minimal-field-group">
+                                    <input type="text" id="lead-name" name="name" required maxlength="100" class="minimal-input" placeholder="Your name" data-i18n-placeholder="form-name">
+                                </div>
+
+                                <div class="minimal-field-group">
+                                    <input type="text" id="lead-contact" name="contact" required maxlength="120" class="minimal-input" placeholder="Your Telegram (@username) or Email" data-i18n-placeholder="form-contact">
+                                </div>
+
+                                <div class="minimal-field-group">
+                                    <textarea id="lead-message" name="message" required maxlength="2000" rows="2" class="minimal-input" placeholder="Tell me about your project..." data-i18n-placeholder="form-message"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Privacy Consent Checkbox (No hover effect on "Let's work") -->
+                            <div class="flex justify-start mb-8">
+                                <label class="privacy-check-label">
+                                    <input type="checkbox" id="lead-privacy" required class="privacy-checkbox">
+                                    <span class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                                        <span data-i18n="form-privacy-prefix">I agree to the processing of personal data in accordance with the</span>
+                                        <a href="./privacy.html#en" id="privacy-doc-link" class="text-white underline underline-offset-4 hover:opacity-75 transition-opacity" data-i18n="form-privacy-link">privacy policy</a>.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <!-- Validation / Status Feedback -->
+                            <p id="form-feedback" class="text-xs font-bold uppercase tracking-widest mb-5 min-h-[18px] text-left text-gray-400 transition-colors"></p>
+
+                            <!-- Circular Submit Button (Triggers "Let's work" glow) -->
+                            <div class="flex justify-center sm:justify-start">
+                                <button type="submit" id="lead-submit-btn" class="circle-submit-btn title-glow-trigger">
+                                    <i class="fa-solid fa-arrow-right text-base" id="submit-btn-icon"></i>
+                                    <span class="text-[10px] font-black uppercase tracking-[0.16em] leading-tight px-3 text-center" id="submit-btn-text" data-i18n="form-submit">Send<br>Request</span>
+                                </button>
+                            </div>
+                        </form>
                     </div>
 
-                    <div class="minimal-field-group">
-                        <input type="text" id="lead-contact" name="contact" required maxlength="120" class="minimal-input contact-trigger-btn" placeholder="Your Telegram (@username) or Email" data-i18n-placeholder="form-contact">
+                    <!-- Right Column: Direct Contacts -->
+                    <div class="lg:col-span-5 flex flex-col justify-center lg:pl-8 lg:border-l lg:border-white/10 pt-4 lg:pt-2">
+                        <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500 mb-6 text-center lg:text-left" data-i18n="or-direct">Or direct message</p>
+                        
+                        <div class="flex flex-col gap-4 w-full max-w-md mx-auto lg:mx-0">
+                            <a href="https://t.me/secretyshka" target="_blank" class="title-glow-trigger glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black w-full">
+                                <span data-i18n="btn-discuss-in">Discuss project in</span>
+                                <i class="fa-brands fa-telegram text-base"></i>
+                            </a>
+                            <a href="https://x.com/secretyshka" target="_blank" class="title-glow-trigger glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black w-full">
+                                <span data-i18n="btn-discuss-in">Discuss project in</span>
+                                <i class="fa-brands fa-x-twitter text-base"></i>
+                            </a>
+
+                            <div class="pt-2">
+                                <button type="button" id="copy-email" onclick="copyEmail()" class="title-glow-trigger glass-btn px-8 py-4 rounded-full text-xs font-bold tracking-wide w-full">
+                                    <i class="fa-solid fa-envelope text-sm" id="mail-icon"></i>
+                                    <span id="email-text">secretg836@gmail.com</span>
+                                </button>
+                                <p class="copy-hint text-center" data-i18n="copy-hint">Click to copy email</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="minimal-field-group">
-                        <textarea id="lead-message" name="message" required maxlength="2000" rows="2" class="minimal-input contact-trigger-btn" placeholder="Tell me about your project..." data-i18n-placeholder="form-message"></textarea>
-                    </div>
                 </div>
 
-                <!-- Privacy Consent Checkbox -->
-                <div class="flex justify-start mb-10">
-                    <label class="privacy-check-label">
-                        <input type="checkbox" id="lead-privacy" required class="privacy-checkbox contact-trigger-btn">
-                        <span class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            <span data-i18n="form-privacy-prefix">I agree to the processing of personal data in accordance with the</span>
-                            <a href="./privacy.html#en" id="privacy-doc-link" class="text-white underline underline-offset-4 hover:opacity-75 transition-opacity" data-i18n="form-privacy-link">privacy policy</a>.
-                        </span>
-                    </label>
-                </div>
-
-                <!-- Validation / Status Feedback -->
-                <p id="form-feedback" class="text-xs font-bold uppercase tracking-widest mb-6 min-h-[18px] text-gray-400 transition-colors"></p>
-
-                <!-- Circular Submit Button -->
-                <div class="flex justify-center sm:justify-start">
-                    <button type="submit" id="lead-submit-btn" class="circle-submit-btn contact-trigger-btn">
-                        <i class="fa-solid fa-arrow-right text-base" id="submit-btn-icon"></i>
-                        <span class="text-[10px] font-black uppercase tracking-[0.16em] leading-tight px-3 text-center" id="submit-btn-text" data-i18n="form-submit">Send<br>Request</span>
-                    </button>
-                </div>
-            </form>
-
-            <!-- Divider -->
-            <div class="w-full max-w-xl mx-auto flex items-center gap-4 mb-10 opacity-40">
-                <div class="h-[1px] flex-1 bg-white/15"></div>
-                <span class="text-[9px] font-black uppercase tracking-[0.25em] text-gray-400" data-i18n="or-direct">Or direct message</span>
-                <div class="h-[1px] flex-1 bg-white/15"></div>
+                <p class="mt-20 text-[10px] text-gray-500 uppercase tracking-widest font-black italic text-center relative z-10">© 2026 Secretyshka Edits.</p>
             </div>
-            
-            <div class="flex flex-col items-center w-full max-w-xl mx-auto relative z-10">
-                <!-- Social Action Buttons -->
-                <div class="flex flex-col sm:flex-row justify-center gap-4 w-full mb-4">
-                    <a href="https://t.me/secretyshka" target="_blank" class="contact-trigger-btn glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
-                        <span data-i18n="btn-discuss-in">Discuss project in</span>
-                        <i class="fa-brands fa-telegram text-base"></i>
-                    </a>
-                    <a href="https://x.com/secretyshka" target="_blank" class="contact-trigger-btn glass-btn glass-btn-primary px-8 py-4 rounded-full uppercase tracking-widest text-[11px] font-black flex-1">
-                        <span data-i18n="btn-discuss-in">Discuss project in</span>
-                        <i class="fa-brands fa-x-twitter text-base"></i>
-                    </a>
-                </div>
-
-                <!-- Copy Email Button -->
-                <button type="button" id="copy-email" onclick="copyEmail()" class="contact-trigger-btn glass-btn px-8 py-4 rounded-full text-xs font-bold tracking-wide w-full">
-                    <i class="fa-solid fa-envelope text-sm" id="mail-icon"></i>
-                    <span id="email-text">secretg836@gmail.com</span>
-                </button>
-                <p class="copy-hint" data-i18n="copy-hint">Click to copy email</p>
-            </div>
-
-            <p class="mt-20 text-[10px] text-gray-500 uppercase tracking-widest font-black italic relative z-10">© 2026 Secretyshka Edits.</p>
         </footer>
     </div>
 
@@ -1115,13 +1117,11 @@
             }
         }, { passive: true });
 
-        // --- CONTACT CONTROLS HOVER/FOCUS -> GLOW & SCALE ON "LET'S WORK" TEXT ---
+        // --- GLOW & SCALE ON "LET'S WORK" TEXT (ONLY SUBMIT & DIRECT BUTTONS) ---
         const footerTitle = document.getElementById('footer-title');
-        document.querySelectorAll('.contact-trigger-btn').forEach(el => {
+        document.querySelectorAll('.title-glow-trigger').forEach(el => {
             el.addEventListener('mouseenter', () => footerTitle.classList.add('text-glow'));
             el.addEventListener('mouseleave', () => footerTitle.classList.remove('text-glow'));
-            el.addEventListener('focus', () => footerTitle.classList.add('text-glow'));
-            el.addEventListener('blur', () => footerTitle.classList.remove('text-glow'));
         });
 
         // --- LEAD FORM SUBMISSION TO CLOUDFLARE WORKER -> TELEGRAM ---
@@ -1196,7 +1196,7 @@
                 submitBtn.classList.add('is-error');
                 submitBtnIcon.className = "fa-solid fa-exclamation text-base";
                 submitBtnText.innerHTML = isRu ? "Ошибка" : "Error";
-                setFeedback(isRu ? "Не удалось отправить. Напишите в Telegram ниже." : "Failed to send. Please message me in Telegram below.", true);
+                setFeedback(isRu ? "Не удалось отправить. Напишите в Telegram справа." : "Failed to send. Please message me in Telegram on the right.", true);
 
                 setTimeout(() => {
                     submitBtn.classList.remove('is-error');
@@ -1469,7 +1469,7 @@
             const slotL1 = getAnchorCenter(document.getElementById('slot-left-1'), 0.22, vh * 2.35);
             const slotR2 = getAnchorCenter(document.getElementById('slot-right-2'), 0.78, vh * 3.15);
             const slotL2 = getAnchorCenter(document.getElementById('slot-left-2'), 0.22, vh * 3.95);
-            const slotCenterFinal = getAnchorCenter(document.getElementById('slot-center-final'), 0.5, docHeight - 620);
+            const slotCenterFinal = getAnchorCenter(document.getElementById('slot-center-final'), 0.5, docHeight - 540);
 
             const secHorizontalTop = document.getElementById('horizontal').offsetTop;
             const secVerticalTop = document.getElementById('vertical').offsetTop;
