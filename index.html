@@ -1082,7 +1082,9 @@
                 touchMultiplier: 1.5
             });
 
-            lenis.scrollTo(0, { immediate: true });
+            if (window.location.hash !== '#contact') {
+                lenis.scrollTo(0, { immediate: true });
+            }
 
             function raf(time) {
                 lenis.raf(time);
@@ -1097,6 +1099,17 @@
                         const targetEl = document.querySelector(targetId);
                         if (targetEl) {
                             e.preventDefault();
+
+                            // Вычисляем реальную позицию цели с учётом смещения -90px и максимума скролла
+                            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                            const rawTargetY = targetEl.getBoundingClientRect().top + window.scrollY - 90;
+                            const clampedTargetY = Math.max(0, Math.min(rawTargetY, maxScroll));
+                            const distance = Math.abs(window.scrollY - clampedTargetY);
+
+                            // Если уже стоим на этом разделе (< 35px), не дёргаем и не "подпрыгиваем" логотипом
+                            if (distance < 35) {
+                                return;
+                            }
 
                             const jumpDuration = 1.05;
                             startAnchorDissolve();
@@ -1587,9 +1600,12 @@
             const targetLogo = document.getElementById('nav-logo-img');
             const backdrop = document.getElementById('preloader-backdrop');
             const navbar = document.getElementById('navbar');
+            const hasContactHash = window.location.hash === '#contact';
 
-            window.scrollTo(0, 0);
-            if (lenis) lenis.scrollTo(0, { immediate: true });
+            if (!hasContactHash) {
+                window.scrollTo(0, 0);
+                if (lenis) lenis.scrollTo(0, { immediate: true });
+            }
 
             navbar.style.transition = 'none';
             navbar.style.transform = 'translate(-50%, 0)';
@@ -1614,6 +1630,19 @@
             document.documentElement.classList.remove('is-loading');
             document.body.classList.add('page-ready');
 
+            if (hasContactHash) {
+                const contactEl = document.getElementById('contact');
+                if (contactEl) {
+                    if (lenis) {
+                        lenis.scrollTo(contactEl, { offset: -90, immediate: true });
+                    } else {
+                        contactEl.scrollIntoView({ behavior: 'auto' });
+                    }
+                    unlockAssemblyStage(4);
+                    requestAnimationFrame(updateZigZagLogo);
+                }
+            }
+
             flyingLogo.style.transform = `translate(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px)) scale(${scale})`;
 
             setTimeout(() => {
@@ -1624,8 +1653,12 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            window.scrollTo(0, 0);
-            if (lenis) lenis.scrollTo(0, { immediate: true });
+            const hasContactHash = window.location.hash === '#contact';
+
+            if (!hasContactHash) {
+                window.scrollTo(0, 0);
+                if (lenis) lenis.scrollTo(0, { immediate: true });
+            }
 
             const slider = document.getElementById('lang-slider');
             const btnEn = document.getElementById('txt-en');
